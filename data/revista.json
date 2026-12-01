@@ -2,12 +2,12 @@
   "itens": [
     {
       "destaque": false,
-      "corpo": "Cada participação parte de uma pauta construída previamente, considerando a história da empresa ou do profissional, seu mercado de atuação, conhecimento, produtos, serviços, tendências do setor e, principalmente, aquilo que pode ser relevante para quem está assistindo.\n\n## Conhecimento que se transforma em conteúdo\n\nUma empresa pode explicar uma transformação de seu mercado. Um empreendedor pode compartilhar uma experiência. Um especialista pode traduzir um assunto complexo. Um profissional pode mostrar conhecimento acumulado durante anos de carreira.\n\nUma marca pode apresentar a inovação existente por trás de determinado produto ou serviço. É essa informação que se transforma em conteúdo.\n\n## Uma ponte entre quem faz e quem quer conhecer\n\nAlém da presença digital, o PRISMA busca funcionar como uma ponte entre quem tem algo relevante para apresentar e quem precisa encontrar essas empresas, profissionais, produtos e serviços.\n\nEssa aproximação pode acontecer tanto no relacionamento B2B, entre empresas, quanto no B2C, entre empresas e consumidores.\n\n## O papel das apresentadoras\n\nNesse processo, as apresentadoras assumem também o papel de mediadoras da comunicação, conduzindo a conversa, contextualizando o assunto e ajudando a transformar conhecimento técnico, experiências e diferenciais comerciais em uma linguagem acessível ao público.",
-      "data": "2026-10-01",
-      "imagem": "/img/uploads/revista_prisma_ed01.jpeg",
+      "corpo": "Estar no mercado já não significa, necessariamente, estar no mercado digital. Muitos negócios consolidados, especialistas experientes e bons produtos ainda não conseguiram transformar sua trajetória, conhecimento e diferenciais em uma presença digital estratégica.\n\nÉ justamente nesse espaço que o PRISMA Podcast pretende atuar. Apresentado pelas jornalistas Samira Said e Camila Bohm, o projeto nasce com uma proposta que vai além da entrevista, transformar histórias, conhecimento, produtos, serviços, negócios e experiências em conteúdo e distribuí-los por diferentes plataformas digitais.\n\n\n\n## Um primeiro caminho para a comunicação\n\nO PRISMA Podcast foi criado também para aproximar desse universo empresas, marcas, empreendedores, profissionais e especialistas que ainda não conseguiram dar esse primeiro passo ou que precisam fortalecer sua presença digital.\n\nA proposta é identificar aquilo que cada participante tem de relevante para contar e transformar esse conhecimento em uma pauta profissional, conduzida em formato de entrevista e posteriormente desdobrada em diferentes conteúdos digitais.\n\n\n\n## Um conteúdo, diferentes plataformas\n\nO episódio completo é exibido no YouTube, com publicação também no Spotify. Os principais momentos da conversa são transformados em cortes e conteúdos distribuídos ao longo da semana nas plataformas do projeto.\n\nDessa forma, uma empresa ou profissional que ainda não tenha uma estrutura própria de produção digital pode iniciar essa presença a partir de um conteúdo profissional, enquanto quem já atua nas redes encontra novas possibilidades para apresentar sua experiência.",
+      "data": "2026-10-12",
+      "imagem": "/img/uploads/camilaesamira_01.jpeg",
       "categoria": "Negócios",
-      "resumo": "Da pauta à distribuição, a informação é o ponto de partida para criar conexão com o público.",
-      "titulo": "Conteúdo que aproxima.",
+      "resumo": "Como o PRISMA Podcast conecta empresas, marcas e profissionais a novas possibilidades de comunicação.",
+      "titulo": "Uma porta de entrada para o digital",
       "autora": "Redação PRISMA",
       "rascunho": false
     },
@@ -47,6 +47,17 @@
       "legenda": "",
       "resumo": "Dos encontros com gorilas aos cruzeiros pelo Nilo, Tati Nadal, da Sancatur, apresenta no PRISMA Podcast um continente de experiências que vão além da África do Sul.",
       "titulo": "A África que você ainda não imaginou conhecer",
+      "autora": "Redação PRISMA",
+      "rascunho": false
+    },
+    {
+      "destaque": false,
+      "corpo": "Cada participação parte de uma pauta construída previamente, considerando a história da empresa ou do profissional, seu mercado de atuação, conhecimento, produtos, serviços, tendências do setor e, principalmente, aquilo que pode ser relevante para quem está assistindo.\n\n## Conhecimento que se transforma em conteúdo\n\nUma empresa pode explicar uma transformação de seu mercado. Um empreendedor pode compartilhar uma experiência. Um especialista pode traduzir um assunto complexo. Um profissional pode mostrar conhecimento acumulado durante anos de carreira.\n\nUma marca pode apresentar a inovação existente por trás de determinado produto ou serviço. É essa informação que se transforma em conteúdo.\n\n## Uma ponte entre quem faz e quem quer conhecer\n\nAlém da presença digital, o PRISMA busca funcionar como uma ponte entre quem tem algo relevante para apresentar e quem precisa encontrar essas empresas, profissionais, produtos e serviços.\n\nEssa aproximação pode acontecer tanto no relacionamento B2B, entre empresas, quanto no B2C, entre empresas e consumidores.\n\n## O papel das apresentadoras\n\nNesse processo, as apresentadoras assumem também o papel de mediadoras da comunicação, conduzindo a conversa, contextualizando o assunto e ajudando a transformar conhecimento técnico, experiências e diferenciais comerciais em uma linguagem acessível ao público.",
+      "data": "2026-10-01",
+      "imagem": "/img/uploads/revista_prisma_ed01.jpeg",
+      "categoria": "Negócios",
+      "resumo": "Da pauta à distribuição, a informação é o ponto de partida para criar conexão com o público.",
+      "titulo": "Conteúdo que aproxima.",
       "autora": "Redação PRISMA",
       "rascunho": false
     },
