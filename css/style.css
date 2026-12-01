@@ -647,3 +647,7 @@ body.estr{background:var(--ink);color:#fff}
   .topbar .slogan{display:none}
   .topbar .social{display:flex}
 }
+
+/* HOME — Revista no mesmo formato dos episódios */
+.rv-thumb img{object-position:0 50%}
+.rv-thumb img.rv-capa{object-fit:contain;background:#16121f}

@@ -60,16 +60,12 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 class="sec-title">Revista PRISMA</h2>
-      <a class="sec-link" href="revista.html">Todas as matérias →</a>
+      <a class="sec-link" href="revista.html">Todas as edições →</a>
     </div>
-    <div class="news-grid">
-      <div id="rv-lead"></div>
-      <div class="stack" id="rv-stack"></div>
-      <aside class="rank" aria-label="Na imprensa">
-        <h3>Na imprensa</h3>
-        <ol id="clip-list"></ol>
-        <a class="more" href="clipping.html">Ver todo o clipping →</a>
-      </aside>
+    <div class="cards4" id="rv-row"></div>
+    <div class="platforms" style="margin-top:22px">
+      <a class="btn btn-line" href="revista.html">Folhear todas as edições</a>
+      <a class="btn btn-line" href="clipping.html">Na imprensa</a>
     </div>
   </div>
 </section>
@@ -171,35 +167,24 @@
     document.getElementById('ep-row').innerHTML = eps.slice(0, 4).map(PRISMA.epCard).join('');
   });
 
-  // Revista: matéria em destaque + 3 na pilha
-  PRISMA.revista().then(function (posts) {
-    if (!posts.length) { document.getElementById('rv-lead').innerHTML = '<p class="empty">Em breve, as primeiras matérias.</p>'; return; }
-    var lead = posts.filter(function (p) { return p.destaque; })[0] || posts[0];
-    var resto = posts.filter(function (p) { return p !== lead; }).slice(0, 3);
-    document.getElementById('rv-lead').innerHTML =
-      // imagens inteiras (sem corte): a moldura preenche as sobras com a própria foto desfocada
-      '<a class="news-lead lift" href="' + PRISMA.postLink(lead) + '" style="display:block">' +
-        PRISMA.frame(lead.imagem, lead.titulo, 'r169') +
-        '<span class="kicker" style="margin-top:14px">' + E(lead.categoria) + '</span>' +
-        '<h3 class="h-lg">' + E(lead.titulo) + '</h3>' +
-        '<p>' + E(lead.resumo) + '</p>' +
-        '<div class="meta">' + E(lead.autora || 'Redação PRISMA') + ' · ' + PRISMA.fmtDate(lead.data) + '</div></a>';
-    document.getElementById('rv-stack').innerHTML = resto.map(function (p) {
-      return '<a class="stack-item lift" href="' + PRISMA.postLink(p) + '">' +
-        '<div><span class="kicker">' + E(p.categoria) + '</span>' +
-        '<h4 class="h-md" style="margin-top:4px">' + E(p.titulo) + '</h4>' +
-        '<div class="meta">' + PRISMA.fmtDate(p.data) + '</div></div>' +
-        PRISMA.frame(p.imagem, p.titulo, 'capa34') + '</a>';
+  // Revista: as 4 edições mais recentes, no mesmo formato dos episódios
+  Promise.all([PRISMA.edicoes(), PRISMA.episodios()]).then(function (r) {
+    var porNum = {};
+    r[1].forEach(function (e) { porNum[Number(e.numero)] = e; });
+    document.getElementById('rv-row').innerHTML = r[0].slice(0, 4).map(function (ed) {
+      var n = Number(ed.numero), ep = porNum[n] || {}, nn = (n < 10 ? '0' : '') + n;
+      var link = '/revista/edicao-' + n;
+      var capa = ed.capa || ed.imagem || ep.imagem || '';
+      // cartão da edição (capa + título); se não existir, usa a capa
+      return '<article class="card">' +
+        '<a class="ep-lift" href="' + link + '" style="display:block">' +
+          '<div class="thumb r169 rv-thumb"><img src="/img/compartilhar/edicao-' + n + '.jpg" alt="Revista PRISMA, edição ' + nn + '" loading="lazy"' +
+          (capa ? ' onerror="this.onerror=null;this.src=\'' + E(PRISMA.img(capa)) + '\';this.className=\'rv-capa\'"' : '') +
+          '></div></a>' +
+        '<span class="kicker">' + E(ed.categoria || ep.tema || 'Revista') + ' · Edição ' + nn + '</span>' +
+        '<a href="' + link + '"><h3 class="h-sm">' + E(ep.titulo || ed.titulo || 'Edição ' + nn) + '</h3></a>' +
+        (ep.convidado ? '<p>Com ' + E(ep.convidado) + '</p>' : '') + '</article>';
     }).join('');
-  });
-
-  // Na imprensa: os 4 clippings mais recentes
-  PRISMA.clipping().then(function (itens) {
-    var ol = document.getElementById('clip-list');
-    ol.innerHTML = itens.length ? itens.slice(0, 4).map(function (c) {
-      return '<li><a href="' + (c.link ? E(c.link) + '" target="_blank" rel="noopener' : 'clipping.html') + '">' +
-        '<span class="src">' + E(c.veiculo) + '</span><span class="h-sm">' + E(c.titulo) + '</span></a></li>';
-    }).join('') : '<li style="list-style:none;display:block">Em breve.</li>';
   });
 </script>
 </body>
