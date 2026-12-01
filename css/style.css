@@ -734,3 +734,9 @@ body.estr{background:var(--ink);color:#fff}
 }
 @media (max-width:640px){ .ap-nums{gap:22px} .ap-nums b{font-size:36px} .ap-foto::before{display:none} .ap-cta h2{font-size:26px} }
 main:has(> .ap-cta:last-child) ~ footer{margin-top:0}
+/* chamada final com foto de bastidores */
+.ap-cta-box{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ap-cta-foto img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.ap-cta-foto figcaption{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted-dark);margin-top:12px}
+.ap-cta-btns{margin-top:26px}
+@media (max-width:900px){ .ap-cta-box{grid-template-columns:1fr;gap:34px} }
