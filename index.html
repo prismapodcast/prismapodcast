@@ -62,7 +62,7 @@
       <h2 class="sec-title">Revista PRISMA</h2>
       <a class="sec-link" href="revista.html">Todas as edições →</a>
     </div>
-    <div class="cards4" id="rv-row"></div>
+    <div class="cards3 rv-grid" id="rv-row"></div>
     <div class="platforms" style="margin-top:22px">
       <a class="btn btn-line" href="revista.html">Folhear todas as edições</a>
       <a class="btn btn-line" href="clipping.html">Na imprensa</a>
@@ -167,20 +167,19 @@
     document.getElementById('ep-row').innerHTML = eps.slice(0, 4).map(PRISMA.epCard).join('');
   });
 
-  // Revista: as 4 edições mais recentes, no mesmo formato dos episódios
+  // Revista: as 6 edições mais recentes (2 linhas de 3), no mesmo formato dos episódios
   Promise.all([PRISMA.edicoes(), PRISMA.episodios()]).then(function (r) {
     var porNum = {};
     r[1].forEach(function (e) { porNum[Number(e.numero)] = e; });
-    document.getElementById('rv-row').innerHTML = r[0].slice(0, 4).map(function (ed) {
+    document.getElementById('rv-row').innerHTML = r[0].slice(0, 6).map(function (ed) {
       var n = Number(ed.numero), ep = porNum[n] || {}, nn = (n < 10 ? '0' : '') + n;
       var link = '/revista/edicao-' + n;
-      var capa = ed.capa || ed.imagem || ep.imagem || '';
-      // cartão da edição (capa + título); se não existir, usa a capa
+      // capa da revista sobre fundo branco (sem capa cadastrada, usa capa-revista-edNN.jpg)
+      var capa = ed.capa || ('/img/uploads/capa-revista-ed' + nn + '.jpg');
       return '<article class="card">' +
-        '<a class="ep-lift" href="' + link + '" style="display:block">' +
-          '<div class="thumb r169 rv-thumb"><img src="/img/compartilhar/edicao-' + n + '.jpg" alt="Revista PRISMA, edição ' + nn + '" loading="lazy"' +
-          (capa ? ' onerror="this.onerror=null;this.src=\'' + E(PRISMA.img(capa)) + '\';this.className=\'rv-capa\'"' : '') +
-          '></div></a>' +
+        '<a class="ep-lift rv-lift" href="' + link + '" style="display:block">' +
+          '<div class="thumb rv-thumb"><img src="' + E(PRISMA.img(capa)) + '" alt="Capa da Revista PRISMA, edição ' + nn + '" loading="lazy"' +
+          ' onerror="this.onerror=null;this.src=\'/img/compartilhar/edicao-' + n + '.jpg\';this.className=\'rv-card\'"></div></a>' +
         '<span class="kicker">' + E(ed.categoria || ep.tema || 'Revista') + ' · Edição ' + nn + '</span>' +
         '<a href="' + link + '"><h3 class="h-sm">' + E(ep.titulo || ed.titulo || 'Edição ' + nn) + '</h3></a>' +
         (ep.convidado ? '<p>Com ' + E(ep.convidado) + '</p>' : '') + '</article>';
