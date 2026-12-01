@@ -32,13 +32,6 @@
 <!-- ===== Folhear a edição escolhida ===== -->
 <section class="flip-sec" id="folhear" style="margin-top:30px">
   <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="kicker-gold" id="ed-label">Edição</span>
-        <h2 id="ed-title">Folheie a edição</h2>
-      </div>
-      <span class="hint">Arraste o canto da página ou use as setas. Os links dentro da revista funcionam.</span>
-    </div>
     <div id="book-holder"></div>
     <div class="flip-ctrl">
       <button type="button" id="prev" aria-label="Página anterior">← Anterior</button>
@@ -118,8 +111,7 @@
     document.getElementById('banca').innerHTML = EPS.map(function (ep) {
       return '<button type="button" class="ed-card" data-n="' + Number(ep.numero) + '">' +
         '<div class="ed-cover">' + capaHTML(ep) + '</div>' +
-        '<span class="ed-n">Edição ' + ed2(ep.numero) + '</span>' +
-        '<span class="ed-t">' + E(ep.convidado || ep.titulo) + '</span></button>';
+        '<span class="ed-n">Edição ' + ed2(ep.numero) + '</span></button>';
     }).join('');
     document.getElementById('banca').addEventListener('click', function (ev) {
       var b = ev.target.closest('.ed-card'); if (!b) return;
@@ -157,7 +149,9 @@
     function fechar() {
       // não deixa um subtítulo sozinho no pé da página
       var mover = null;
-      if (atual.length > 1 && /^<h[23]/i.test(atual[atual.length - 1])) mover = atual.pop();
+      var ult = atual[atual.length - 1] || '';
+      var titulo = /^<h[23]/i.test(ult) || /^<p[^>]*>\s*<(strong|b)>[^<]*<\/(strong|b)>\s*<\/p>$/i.test(ult);
+      if (atual.length > 1 && titulo) mover = atual.pop();
       paginas.push(atual.join('')); atual = []; flow.innerHTML = '';
       if (mover) { var t = document.createElement('div'); t.innerHTML = mover; flow.appendChild(t.firstChild); atual.push(mover); }
     }
@@ -208,8 +202,6 @@
     ATUAL = Number(ep.numero);
     if (rolar) history.replaceState(null, '', '#edicao-' + ATUAL);
     document.querySelectorAll('.ed-card').forEach(function (b) { b.classList.toggle('on', Number(b.getAttribute('data-n')) === ATUAL); });
-    document.getElementById('ed-label').textContent = 'Edição ' + ed2(ATUAL) + (ep.convidado ? ' · ' + ep.convidado : '');
-    document.getElementById('ed-title').textContent = ep.titulo;
     document.getElementById('capa-mini').innerHTML = capaHTML(ep);
 
     // tamanho das páginas conforme a tela
@@ -315,7 +307,7 @@
 
     // (re)cria o livro
     if (FLIP) { try { FLIP.destroy(); } catch (e) {} FLIP = null; }
-    holder.innerHTML = '<div id="book"></div>';
+    holder.innerHTML = '<div id="book-shift"><div id="book"></div></div>';
     var book = document.getElementById('book');
     book.innerHTML = html;
     var count = document.getElementById('count');
@@ -326,8 +318,22 @@
     } else {
       FLIP = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: true, maxShadowOpacity: 0.45, mobileScrollSupport: false });
       FLIP.loadFromHTML(book.querySelectorAll('.page'));
-      var upd = function () { count.textContent = (FLIP.getCurrentPageIndex() + 1) + ' / ' + FLIP.getPageCount(); };
-      FLIP.on('flip', upd); FLIP.on('changeOrientation', upd); upd();
+      // revista fechada (capa ou contracapa) fica no centro, não na metade da página dupla
+      var shift = document.getElementById('book-shift');
+      var centrar = function (i) {
+        var dupla = FLIP.getOrientation() === 'landscape';
+        var x = !dupla ? 0 : (i === 0 ? -pw / 2 : (i >= FLIP.getPageCount() - 1 ? pw / 2 : 0));
+        shift.style.transform = 'translateX(' + x + 'px)';
+      };
+      var upd = function () {
+        var i = FLIP.getCurrentPageIndex();
+        count.textContent = (i + 1) + ' / ' + FLIP.getPageCount();
+        centrar(i);
+      };
+      FLIP.on('flip', upd); FLIP.on('changeOrientation', upd);
+      // ao começar a virar a capa, já desliza para o centro da página dupla
+      FLIP.on('changeState', function (e) { if (e.data === 'flipping' || e.data === 'user_fold') shift.style.transform = 'translateX(0)'; });
+      upd();
       document.getElementById('prev').onclick = function () { FLIP.flipPrev(); };
       document.getElementById('next').onclick = function () { FLIP.flipNext(); };
     }
