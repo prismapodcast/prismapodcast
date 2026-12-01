@@ -168,18 +168,19 @@
     var lead = posts.filter(function (p) { return p.destaque; })[0] || posts[0];
     var resto = posts.filter(function (p) { return p !== lead; }).slice(0, 3);
     document.getElementById('rv-lead').innerHTML =
-      '<a class="news-lead" href="' + PRISMA.postLink(lead) + '" style="display:block">' +
-        '<div class="thumb r43"><img src="' + E(PRISMA.img(lead.imagem)) + '" alt=""></div>' +
+      // imagens inteiras (sem corte): a moldura preenche as sobras com a própria foto desfocada
+      '<a class="news-lead lift" href="' + PRISMA.postLink(lead) + '" style="display:block">' +
+        PRISMA.frame(lead.imagem, lead.titulo, 'r169') +
         '<span class="kicker" style="margin-top:14px">' + E(lead.categoria) + '</span>' +
         '<h3 class="h-lg">' + E(lead.titulo) + '</h3>' +
         '<p>' + E(lead.resumo) + '</p>' +
         '<div class="meta">' + E(lead.autora || 'Redação PRISMA') + ' · ' + PRISMA.fmtDate(lead.data) + '</div></a>';
     document.getElementById('rv-stack').innerHTML = resto.map(function (p) {
-      return '<a class="stack-item" href="' + PRISMA.postLink(p) + '">' +
+      return '<a class="stack-item lift" href="' + PRISMA.postLink(p) + '">' +
         '<div><span class="kicker">' + E(p.categoria) + '</span>' +
         '<h4 class="h-md" style="margin-top:4px">' + E(p.titulo) + '</h4>' +
         '<div class="meta">' + PRISMA.fmtDate(p.data) + '</div></div>' +
-        '<div class="thumb r11"><img src="' + E(PRISMA.img(p.imagem)) + '" alt="" loading="lazy"></div></a>';
+        PRISMA.frame(p.imagem, p.titulo, 'r43') + '</a>';
     }).join('');
   });
 
