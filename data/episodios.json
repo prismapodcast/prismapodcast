@@ -56,13 +56,13 @@
       "convidado": ""
     },
     {
-      "youtube": "",
+      "youtube": "https://youtu.be/5hdEsMsVi7I?si=32M-nLf08hQ2fUEh",
       "tema": "Trailer",
       "duracao": "",
-      "imagem": "img/estudio-mesa.jpg",
+      "imagem": "/img/uploads/estudio4.png",
       "resumo": "Um espaço para conversas, ideias e diferentes perspectivas sobre tecnologia, inovação, negócios, comunicação e sociedade.",
-      "titulo": "Vem aí o PRISMA: todos os ângulos, todas as vozes",
-      "spotify": "https://open.spotify.com/episode/0UuWVn7tSmav41rVzDD9Dr",
+      "titulo": "Vem aí o PRISMA Podcast: todos os ângulos, todas as vozes.",
+      "spotify": "https://open.spotify.com/episode/0UuWVn7tSmav41rVzDD9Dr?si=859ec0a6f3a44422",
       "numero": 0,
       "convidado": ""
     }
