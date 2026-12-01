@@ -54,8 +54,22 @@ var PRISMA = (function () {
       return l.sort(function (a, b) { return (Number(b.numero) || 0) - (Number(a.numero) || 0); });
     });
   }
+  // edições da Revista (uma por episódio), cadastradas no painel
+  function edicoes() {
+    return load('edicoes').then(function (l) {
+      return l.filter(function (e) { return Number(e.numero) >= 1; })
+        .sort(function (a, b) { return Number(b.numero) - Number(a.numero); });
+    });
+  }
+  // todas as matérias: as das edições + as avulsas (blog)
   function revista() {
-    return load('revista').then(function (l) {
+    return Promise.all([load('revista'), load('edicoes')]).then(function (r) {
+      var avulsas = r[0];
+      var dasEdicoes = r[1].filter(function (e) { return e.titulo; }).map(function (e) {
+        return { titulo: e.titulo, slug: e.slug, data: e.data, categoria: e.categoria || 'Episódios', autora: e.autora,
+          imagem: e.imagem, legenda: e.legenda, resumo: e.resumo, corpo: e.corpo, episodio: Number(e.numero) };
+      });
+      var l = dasEdicoes.concat(avulsas);
       l.forEach(function (p) { p.slug = p.slug ? slugify(p.slug) : slugify(p.titulo); });
       return l.filter(function (p) { return !p.rascunho; }).sort(byDateDesc);
     });
@@ -188,7 +202,7 @@ var PRISMA = (function () {
   return {
     SPOTIFY: SPOTIFY, YOUTUBE: YOUTUBE, APPLE: APPLE, EMAIL: EMAIL, PLAY: PLAY, listen: listen,
     esc: esc, img: img, fmtDate: fmtDate, mount: mount,
-    episodios: episodios, revista: revista, clipping: clipping, revistaInfo: revistaInfo,
+    episodios: episodios, revista: revista, clipping: clipping, revistaInfo: revistaInfo, edicoes: edicoes,
     frame: frame, readTime: readTime, ICONS: ICONS, INSTAGRAM: INSTAGRAM,
     epCard: epCard, postCard: postCard, clipItem: clipItem,
     epLabel: epLabel, epLink: epLink, postLink: postLink

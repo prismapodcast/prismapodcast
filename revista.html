@@ -78,9 +78,22 @@
 
   function ed2(n) { return (Number(n) < 10 ? '0' : '') + Number(n); }
 
-  Promise.all([PRISMA.episodios(), PRISMA.revista()]).then(function (r) {
-    // cada episódio (a partir do #1) é uma edição
-    EPS = r[0].filter(function (e) { return Number(e.numero) >= 1; });
+  Promise.all([PRISMA.episodios(), PRISMA.revista(), PRISMA.edicoes()]).then(function (r) {
+    // a banca mostra só as edições cadastradas no painel;
+    // links, foto e convidado vêm do episódio de mesmo número
+    var porNum = {};
+    r[0].forEach(function (e) { porNum[Number(e.numero)] = e; });
+    EPS = r[2].map(function (ed) {
+      var ep = porNum[Number(ed.numero)] || {};
+      return Object.assign({}, ep, {
+        numero: Number(ed.numero),
+        revista_capa: ed.capa,
+        contatos: ed.contatos || [],
+        titulo: ep.titulo || ed.titulo || ('Edição ' + ed.numero),
+        imagem: ep.imagem || ed.imagem,
+        resumo: ep.resumo || ed.resumo || ''
+      });
+    });
     POSTS = r[1];
     montarBanca();
     var m = location.hash.match(/edicao-(\d+)/);

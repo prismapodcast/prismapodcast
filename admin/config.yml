@@ -30,9 +30,50 @@ collections:
       preview: false
     files:
 
-      # ---------------- REVISTA PRISMA ----------------
+      # ---------------- REVISTA PRISMA: UMA EDIÇÃO POR EPISÓDIO ----------------
+      - name: edicoes
+        label: "Revista PRISMA — Edições (1 por episódio)"
+        file: data/edicoes.json
+        fields:
+          - name: itens
+            label: Edições
+            label_singular: edição
+            widget: list
+            summary: "Edição {{fields.numero}} · {{fields.titulo}}"
+            add_to_top: true
+            fields:
+              - { name: numero, label: "Número da edição (= número do episódio)", widget: number, value_type: int, hint: "A edição 6 usa automaticamente os links e a foto do episódio #6." }
+              - { name: capa, label: "Capa da revista (opcional)", widget: image, required: false, hint: "Se ficar vazia, o site monta uma capa automática com a foto e o título do episódio." }
+              - { name: titulo, label: "Título da matéria", widget: string, required: false, hint: "Deixe vazio enquanto a matéria não estiver pronta: a revista mostra 'matéria em breve'." }
+              - { name: data, label: "Data da matéria", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
+              - name: categoria
+                label: Categoria
+                widget: select
+                required: false
+                options: [Empreendedorismo, Negócios, Tecnologia, Comunicação, Comportamento, Turismo, Saúde, Bastidores]
+              - { name: autora, label: "Autor(a)", widget: string, default: "Redação PRISMA", required: false }
+              - { name: imagem, label: "Foto da matéria", widget: image, required: false }
+              - { name: legenda, label: "Legenda da foto", widget: string, required: false }
+              - { name: resumo, label: "Resumo da matéria", widget: text, required: false }
+              - { name: corpo, label: "Texto da matéria", widget: markdown, required: false, hint: "Use os botões para negrito, intertítulos, links e imagens." }
+              - name: contatos
+                label: "Contatos do(a) entrevistado(a)"
+                label_singular: contato
+                widget: list
+                required: false
+                summary: "{{fields.tipo}} · {{fields.valor}}"
+                fields:
+                  - name: tipo
+                    label: Tipo
+                    widget: select
+                    options: [Instagram, WhatsApp, E-mail, Site, LinkedIn, YouTube, TikTok, Telefone, Endereço, Outro]
+                  - { name: valor, label: "Contato (@, número, e-mail ou link)", widget: string }
+                  - { name: rotulo, label: "Nome que aparece (opcional, ex.: VT Beauty)", widget: string, required: false }
+              - { name: slug, label: "Endereço da página da matéria (opcional)", widget: string, required: false, hint: "Deixe em branco. Depois de publicar, não mude." }
+
+      # ---------------- MATÉRIAS AVULSAS (BLOG) ----------------
       - name: revista
-        label: "Revista PRISMA (matérias)"
+        label: "Matérias avulsas (blog, sem episódio)"
         file: data/revista.json
         fields:
           - name: itens
@@ -43,7 +84,6 @@ collections:
             add_to_top: true
             fields:
               - { name: titulo, label: Título, widget: string }
-              - { name: episodio, label: "Episódio desta matéria (nº) — ela entra na revista dessa edição", widget: number, value_type: int, required: false, hint: "Ex.: 5 para o episódio #5. Deixe vazio se a matéria não for de um episódio." }
               - { name: data, label: Data, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
               - name: categoria
                 label: Categoria
@@ -103,17 +143,3 @@ collections:
               - { name: youtube, label: "Link no YouTube (clicar na capa leva para cá)", widget: string, required: false }
               - { name: spotify, label: "Link no Spotify", widget: string, required: false }
               - { name: apple, label: "Link no Apple Podcasts", widget: string, required: false }
-              - { name: revista_capa, label: "Capa da Revista desta edição (opcional)", widget: image, required: false, hint: "Se ficar vazio, o site monta uma capa automática com a foto e o título do episódio." }
-              - name: contatos
-                label: "Contatos do(a) entrevistado(a) (aparecem na revista)"
-                label_singular: contato
-                widget: list
-                required: false
-                summary: "{{fields.tipo}} · {{fields.valor}}"
-                fields:
-                  - name: tipo
-                    label: Tipo
-                    widget: select
-                    options: [Instagram, WhatsApp, E-mail, Site, LinkedIn, YouTube, TikTok, Telefone, Endereço, Outro]
-                  - { name: valor, label: "Contato (@, número, e-mail ou link)", widget: string }
-                  - { name: rotulo, label: "Nome que aparece (opcional, ex.: VT Beauty)", widget: string, required: false }
