@@ -4,33 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revista PRISMA — PRISMA Podcast</title>
-<meta name="description" content="Revista PRISMA: matérias, entrevistas e bastidores do PRISMA Podcast. Folheie a edição.">
+<meta name="description" content="Revista PRISMA: uma edição para cada episódio do PRISMA Podcast. Folheie, leia a matéria e conheça os entrevistados.">
 <link rel="icon" href="img/prisma-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
-<!-- efeito de folhear páginas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
 </head>
 <body class="mag">
 <div id="site-header"></div>
 
-<!-- ===== Cabeçalho da Revista ===== -->
+<!-- ===== Cabeçalho ===== -->
 <header class="mag-head">
   <div class="over">Revista</div>
   <h1>PRISMA</h1>
   <p class="tag">Todos os ângulos. Todas as vozes.</p>
-  <div class="edline"><span id="edicao">Edição 01 · Trimestral</span><i></i><span>Negócios</span><i></i><span>Tecnologia</span><i></i><span>Comunicação</span></div>
+  <div class="edline"><span>Uma edição para cada episódio</span><i></i><span>Negócios</span><i></i><span>Tecnologia</span><i></i><span>Comunicação</span></div>
 </header>
 
-<!-- ===== Folhear a edição ===== -->
-<section class="flip-sec" id="folhear">
+<!-- ===== Banca: todas as edições ===== -->
+<section class="wrap banca" aria-label="Edições da Revista PRISMA">
+  <div class="sec-head"><h2 class="sec-title" style="font-family:var(--didone)">Edições</h2><span class="byline-s" style="margin:0">Escolha uma capa para folhear</span></div>
+  <div class="banca-grid" id="banca"></div>
+</section>
+
+<!-- ===== Folhear a edição escolhida ===== -->
+<section class="flip-sec" id="folhear" style="margin-top:30px">
   <div class="wrap">
     <div class="head">
-      <h2>Folheie a edição</h2>
-      <span class="hint">Arraste o canto da página ou use as setas. Clique em "Ler matéria" para abrir.</span>
+      <div>
+        <span class="kicker-gold" id="ed-label">Edição</span>
+        <h2 id="ed-title">Folheie a edição</h2>
+      </div>
+      <span class="hint">Arraste o canto da página ou use as setas. Os links dentro da revista funcionam.</span>
     </div>
-    <div id="book"></div>
+    <div id="book-holder"></div>
     <div class="flip-ctrl">
       <button type="button" id="prev" aria-label="Página anterior">← Anterior</button>
       <span class="count" id="count"></span>
@@ -39,19 +48,20 @@
   </div>
 </section>
 
-<!-- ===== Matérias (blog) ===== -->
+<!-- ===== Todas as matérias (blog) ===== -->
 <main class="wrap mag-body" id="materias">
   <div class="mag-grid">
     <div>
+      <div class="sec-head"><h2 class="sec-title" style="font-family:var(--didone)">Matérias</h2></div>
       <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoria" style="margin-top:0"></div>
       <div id="destaque"></div>
       <div id="lista"></div>
     </div>
     <aside class="mag-aside">
       <div class="mag-box">
-        <h4>A edição</h4>
-        <a class="cover-mini" href="#folhear" id="capa-mini"></a>
-        <p>A Revista PRISMA leva para o papel, ou quase isso, as conversas do podcast: histórias, bastidores e ideias sobre negócios, tecnologia e comunicação.</p>
+        <h4>Edição aberta</h4>
+        <a class="cover-mini" href="#folhear" id="capa-mini" style="aspect-ratio:3/4;overflow:hidden"></a>
+        <p>Cada episódio do PRISMA vira uma edição da revista: a matéria, os links para ouvir e assistir e os contatos de quem participou.</p>
       </div>
       <div class="mag-box">
         <h4>Seções</h4>
@@ -71,72 +81,260 @@
 <script>
   PRISMA.mount('revista');
   var E = PRISMA.esc;
+  var EPS = [], POSTS = [], ATUAL = null, FLIP = null, LARG = 0;
 
-  Promise.all([PRISMA.revista(), PRISMA.revistaInfo()]).then(function (res) {
-    var posts = res[0], info = res[1];
-    if (info.edicao) document.getElementById('edicao').textContent = info.edicao;
-    var capa = info.capa || 'img/estudio-mesa.jpg';
-    document.getElementById('capa-mini').innerHTML = '<img src="' + E(PRISMA.img(capa)) + '" alt="Capa da Revista PRISMA">';
+  function ed2(n) { return (Number(n) < 10 ? '0' : '') + Number(n); }
 
-    montarLivro(posts, info, capa);
-    montarLista(posts);
+  Promise.all([PRISMA.episodios(), PRISMA.revista()]).then(function (r) {
+    // cada episódio (a partir do #1) é uma edição
+    EPS = r[0].filter(function (e) { return Number(e.numero) >= 1; });
+    POSTS = r[1];
+    montarBanca();
+    var m = location.hash.match(/edicao-(\d+)/);
+    abrirEdicao(m ? Number(m[1]) : (EPS[0] && Number(EPS[0].numero)), false);
+    montarLista(POSTS);
+    var t;
+    addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (Math.abs(document.getElementById('book-holder').clientWidth - LARG) > 40) abrirEdicao(ATUAL, false);
+      }, 300);
+    });
   });
 
-  /* ---------- livreto para folhear ---------- */
-  function montarLivro(posts, info, capa) {
-    var ed = info.edicao || 'Revista PRISMA';
-    var arts = posts.slice(0, 10);
-    var pages = [];
-    // capa
-    pages.push('<div class="page page-cover" data-density="hard"><img src="' + E(PRISMA.img(capa)) + '" alt="Capa: Revista PRISMA"></div>');
-    // sumário
-    pages.push('<div class="page"><div class="page-in"><div class="toc-title">Nesta edição</div><div class="toc-sub">' + E(ed) + '</div><ol>' +
-      arts.map(function (p, i) {
-        return '<li><b>' + (i + 3) + '</b><span>' + E(p.titulo) + '<small>' + E(p.categoria) + '</small></span></li>';
-      }).join('') + '</ol><div class="folio"><span>Revista PRISMA</span><span>2</span></div></div></div>');
-    // uma página por matéria
-    arts.forEach(function (p, i) {
-      pages.push('<div class="page"><div class="page-in">' +
-        PRISMA.frame(p.imagem, p.titulo) +
-        '<span class="kicker-gold" style="margin-top:14px">' + E(p.categoria) + '</span>' +
-        '<h3>' + E(p.titulo) + '</h3>' +
-        '<p>' + E(p.resumo) + '</p>' +
-        '<a class="read" href="' + PRISMA.postLink(p) + '">Ler matéria →</a>' +
-        '<div class="folio"><span>' + E(p.autora || 'Redação PRISMA') + '</span><span>' + (i + 3) + '</span></div></div></div>');
-    });
-    // o miolo precisa ter número par de páginas: completa com um anúncio de parcerias
-    if ((pages.length - 1) % 2 === 1) {
-      pages.push('<div class="page page-ad"><div class="page-in"><span class="kicker-gold" style="color:#fff">Anuncie</span>' +
-        '<h3>Sua marca dentro da conversa.</h3><p>Episódio, cortes e uma matéria na Revista PRISMA. Fale com a gente.</p>' +
-        '<a class="read" href="index.html#parcerias">Conheça as parcerias →</a></div></div>');
-    }
-    // contracapa
-    pages.push('<div class="page page-back" data-density="hard"><div class="page-in"><img src="img/prisma-logo.png" alt="PRISMA">' +
-      '<p style="color:#bfb29a;font-family:var(--didone);font-style:italic">Todos os ângulos. Todas as vozes.</p>' +
-      '<p style="color:#888;font-size:12px;letter-spacing:.2em;text-transform:uppercase">prismapodcast.com.br</p></div></div>');
-
-    var book = document.getElementById('book');
-    book.innerHTML = pages.join('');
-    var count = document.getElementById('count');
-
-    if (!window.St || !St.PageFlip) { // sem a biblioteca: mostra as páginas lado a lado
-      book.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px';
-      document.querySelector('.flip-ctrl').style.display = 'none';
-      return;
-    }
-    var flip = new St.PageFlip(book, {
-      width: 420, height: 560, size: 'stretch',
-      minWidth: 260, maxWidth: 430, minHeight: 347, maxHeight: 573,
-      showCover: true, maxShadowOpacity: 0.45, mobileScrollSupport: false, usePortrait: true
-    });
-    flip.loadFromHTML(book.querySelectorAll('.page'));
-    function upd() { count.textContent = (flip.getCurrentPageIndex() + 1) + ' / ' + flip.getPageCount(); }
-    flip.on('flip', upd); flip.on('changeOrientation', upd); upd();
-    document.getElementById('prev').onclick = function () { flip.flipPrev(); };
-    document.getElementById('next').onclick = function () { flip.flipNext(); };
+  /* ---------- capa: a enviada no painel ou uma automática ---------- */
+  function capaHTML(ep) {
+    if (ep.revista_capa) return '<img src="' + E(PRISMA.img(ep.revista_capa)) + '" alt="Capa da Revista PRISMA, edição ' + ed2(ep.numero) + '">';
+    return '<div class="gcover">' +
+      (ep.imagem ? '<img class="gc-bg" src="' + E(PRISMA.img(ep.imagem)) + '" alt="" aria-hidden="true">' : '') +
+      '<span class="gc-ed">EDIÇÃO ' + ed2(ep.numero) + '</span>' +
+      '<div class="gc-top"><span>Revista</span><b>PRISMA</b><em>Todos os ângulos. Todas as vozes.</em></div>' +
+      PRISMA.frame(ep.imagem, ep.titulo, 'gc-img') +
+      '<div class="gc-bottom"><h4>' + E(ep.titulo) + '</h4>' + (ep.convidado ? '<small>' + E(ep.convidado) + '</small>' : '') + '</div>' +
+      '<div class="gc-foot">NEGÓCIOS • TECNOLOGIA • COMUNICAÇÃO</div></div>';
   }
 
-  /* ---------- lista em estilo blog ---------- */
+  function montarBanca() {
+    document.getElementById('banca').innerHTML = EPS.map(function (ep) {
+      return '<button type="button" class="ed-card" data-n="' + Number(ep.numero) + '">' +
+        '<div class="ed-cover">' + capaHTML(ep) + '</div>' +
+        '<span class="ed-n">Edição ' + ed2(ep.numero) + '</span>' +
+        '<span class="ed-t">' + E(ep.convidado || ep.titulo) + '</span></button>';
+    }).join('');
+    document.getElementById('banca').addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ed-card'); if (!b) return;
+      abrirEdicao(Number(b.getAttribute('data-n')), true);
+    });
+  }
+
+  /* ---------- contatos: monta o link certo para cada tipo ---------- */
+  function contatoLink(c) {
+    var v = String(c.valor || '').trim(), t = c.tipo;
+    if (!v) return '';
+    if (t === 'Instagram') return /^https?:/.test(v) ? v : 'https://instagram.com/' + v.replace(/^@/, '');
+    if (t === 'TikTok') return /^https?:/.test(v) ? v : 'https://tiktok.com/@' + v.replace(/^@/, '');
+    if (t === 'WhatsApp') { var d = v.replace(/\D/g, ''); if (d.length <= 11) d = '55' + d; return 'https://wa.me/' + d; }
+    if (t === 'Telefone') return 'tel:' + v.replace(/[^\d+]/g, '');
+    if (t === 'E-mail') return 'mailto:' + v;
+    if (t === 'Endereço') return 'https://www.google.com/maps/search/' + encodeURIComponent(v);
+    return /^https?:/.test(v) ? v : 'https://' + v;
+  }
+  var CONT_ICON = { Instagram: '◎', WhatsApp: '✆', 'E-mail': '@', Site: '⌂', LinkedIn: 'in', YouTube: '▶', TikTok: '♪', Telefone: '☏', Endereço: '⌖', Outro: '•' };
+
+  /* ---------- quebra o texto da matéria em páginas ---------- */
+  function paginar(html, pw, ph) {
+    var m = document.createElement('div');
+    m.className = 'page';
+    m.style.cssText = 'position:absolute;left:-10000px;top:0;visibility:hidden;width:' + pw + 'px;height:' + ph + 'px';
+    m.innerHTML = '<div class="page-in"><div class="flow"></div><div class="folio"><span>Revista</span><span>00</span></div></div>';
+    document.body.appendChild(m);
+    var flow = m.querySelector('.flow');
+    var tmp = document.createElement('div'); tmp.innerHTML = html;
+    var fila = Array.prototype.slice.call(tmp.children);
+    if (fila[0] && fila[0].tagName === 'P') fila[0].classList.add('dropcap');
+    var paginas = [], atual = [];
+    function cabe() { return flow.scrollHeight <= flow.clientHeight + 1; }
+    function fechar() {
+      // não deixa um subtítulo sozinho no pé da página
+      var mover = null;
+      if (atual.length > 1 && /^<h[23]/i.test(atual[atual.length - 1])) mover = atual.pop();
+      paginas.push(atual.join('')); atual = []; flow.innerHTML = '';
+      if (mover) { var t = document.createElement('div'); t.innerHTML = mover; flow.appendChild(t.firstChild); atual.push(mover); }
+    }
+    function cortar(el, k, inicio) { // mantém as k primeiras palavras (inicio) ou o resto
+      var c = el.cloneNode(true), cont = 0, w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n, nodes = [];
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(function (tn) {
+        var txt = tn.nodeValue, re = /\S+/g, mt, corte = null;
+        while ((mt = re.exec(txt))) { cont++; if (cont === k) corte = mt.index + mt[0].length; }
+        var antes = cont - (txt.match(/\S+/g) || []).length;
+        if (inicio) { if (antes >= k) tn.nodeValue = ''; else if (corte !== null) tn.nodeValue = txt.slice(0, corte); }
+        else { if (cont <= k) tn.nodeValue = ''; else if (antes < k && corte !== null) tn.nodeValue = txt.slice(corte).replace(/^\s+/, ''); }
+      });
+      if (!inicio) c.classList.remove('dropcap');
+      return c;
+    }
+    while (fila.length) {
+      var el = fila.shift();
+      flow.appendChild(el.cloneNode(true));
+      if (cabe()) { atual.push(el.outerHTML); continue; }
+      flow.removeChild(flow.lastChild);
+      var total = (el.textContent.match(/\S+/g) || []).length;
+      if (el.tagName === 'P' && total > 8) {
+        var lo = 0, hi = total - 1;
+        while (lo < hi) { // maior número de palavras que cabe
+          var mid = Math.ceil((lo + hi) / 2);
+          flow.appendChild(cortar(el, mid, true));
+          if (cabe()) lo = mid; else hi = mid - 1;
+          flow.removeChild(flow.lastChild);
+        }
+        if (lo >= 4) {
+          var a = cortar(el, lo, true); flow.appendChild(a); atual.push(a.outerHTML);
+          fechar(); fila.unshift(cortar(el, lo, false)); continue;
+        }
+      }
+      if (atual.length) { fechar(); fila.unshift(el); }
+      else { atual.push(el.outerHTML); fechar(); } // elemento maior que a página: entra sozinho
+    }
+    if (atual.length) paginas.push(atual.join(''));
+    m.remove();
+    return paginas;
+  }
+
+  /* ---------- monta a revista da edição ---------- */
+  function abrirEdicao(n, rolar) {
+    var ep = EPS.filter(function (e) { return Number(e.numero) === n; })[0] || EPS[0];
+    if (!ep) return;
+    ATUAL = Number(ep.numero);
+    if (rolar) history.replaceState(null, '', '#edicao-' + ATUAL);
+    document.querySelectorAll('.ed-card').forEach(function (b) { b.classList.toggle('on', Number(b.getAttribute('data-n')) === ATUAL); });
+    document.getElementById('ed-label').textContent = 'Edição ' + ed2(ATUAL) + (ep.convidado ? ' · ' + ep.convidado : '');
+    document.getElementById('ed-title').textContent = ep.titulo;
+    document.getElementById('capa-mini').innerHTML = capaHTML(ep);
+
+    // tamanho das páginas conforme a tela
+    var holder = document.getElementById('book-holder');
+    LARG = holder.clientWidth;
+    var retrato = LARG < 640;
+    var pw = Math.min(430, retrato ? LARG : Math.floor(LARG / 2));
+    var ph = Math.round(pw * 4 / 3);
+    var ED = 'Revista PRISMA · Ed. ' + ed2(ATUAL);
+
+    var pages = [];   // {html, cls, hard, folio, toc}
+    pages.push({ cls: 'page-cover', hard: true, html: capaHTML(ep) });
+    pages.push({ toc: true });
+
+    var materias = POSTS.filter(function (p) { return Number(p.episodio) === ATUAL; });
+    var sumario = [];
+    if (materias.length) {
+      materias.forEach(function (p) {
+        sumario.push({ t: p.titulo, s: 'Matéria', i: pages.length });
+        pages.push({ folio: true, html: '<div class="opener" style="display:flex;flex-direction:column;height:100%">' +
+          PRISMA.frame(p.imagem || ep.imagem, p.titulo) +
+          '<span class="kicker-gold" style="margin-top:12px">' + E(p.categoria || 'Matéria') + '</span>' +
+          '<h3>' + E(p.titulo) + '</h3>' +
+          (p.resumo ? '<p class="lede">' + E(p.resumo) + '</p>' : '') +
+          '<div class="by">Por ' + E(p.autora || 'Redação PRISMA') + ' · <a href="' + PRISMA.postLink(p) + '" style="color:var(--gold)">abrir no site</a></div></div>' });
+        var corpo = window.marked ? marked.parse(p.corpo || '') : '<p>' + E(p.corpo || '') + '</p>';
+        paginar(corpo, pw, ph).forEach(function (h) { pages.push({ folio: true, html: '<div class="flow">' + h + '</div>' }); });
+      });
+    } else {
+      // ainda sem matéria cadastrada: página sobre o episódio
+      sumario.push({ t: ep.titulo, s: 'O episódio', i: pages.length });
+      pages.push({ folio: true, html: '<div class="opener" style="display:flex;flex-direction:column;height:100%">' +
+        PRISMA.frame(ep.imagem, ep.titulo) +
+        '<span class="kicker-gold" style="margin-top:12px">' + E(ep.tema || 'Episódio') + '</span>' +
+        '<h3>' + E(ep.titulo) + '</h3>' +
+        '<p class="lede" style="-webkit-line-clamp:8">' + E(ep.resumo) + '</p>' +
+        '<p class="note">A matéria completa desta edição chega em breve.</p></div>' });
+    }
+
+    // links das plataformas
+    var plats = [['youtube', 'Assista no YouTube', 'Vídeo completo', ep.youtube], ['spotify', 'Ouça no Spotify', 'Episódio em áudio', ep.spotify], ['apple', 'Ouça no Apple Podcasts', 'Episódio em áudio', ep.apple]]
+      .filter(function (x) { return x[3]; });
+    if (plats.length) {
+      sumario.push({ t: 'Ouça e assista', s: 'Plataformas', i: pages.length });
+      pages.push({ folio: true, html: '<span class="kicker-gold">Episódio #' + ATUAL + '</span>' +
+        '<h3 style="margin-top:6px">Ouça e assista a conversa completa</h3>' +
+        '<div class="big-links">' + plats.map(function (x) {
+          return '<a href="' + E(x[3]) + '" target="_blank" rel="noopener">' + PRISMA.ICONS[x[0]] + '<span>' + x[1] + '<small>' + x[2] + '</small></span></a>';
+        }).join('') + '</div>' +
+        PRISMA.frame(ep.imagem, ep.titulo, 'fill') +
+        '<p class="note">Siga o PRISMA para não perder as próximas edições.</p>' });
+    }
+
+    // contatos do(a) entrevistado(a)
+    var cont = (ep.contatos || []).filter(function (c) { return c && c.valor; });
+    if (cont.length) {
+      sumario.push({ t: 'Contatos ' + (ep.convidado ? 'de ' + ep.convidado.split(',')[0] : 'do(a) entrevistado(a)'), s: 'Contatos', i: pages.length });
+      pages.push({ folio: true, html: '<span class="kicker-gold">Quem participou</span>' +
+        '<h3 style="margin-top:6px">' + E(ep.convidado ? ep.convidado.split(',')[0] : 'Contatos') + '</h3>' +
+        (ep.convidado && ep.convidado.indexOf(',') > -1 ? '<p style="margin-top:4px;-webkit-line-clamp:2">' + E(ep.convidado.split(',').slice(1).join(',').trim()) + '</p>' : '') +
+        '<ul class="contact-list">' + cont.map(function (c) {
+          var href = contatoLink(c);
+          var txt = E(c.rotulo || c.valor);
+          return '<li><i>' + (CONT_ICON[c.tipo] || '•') + '</i><div><small>' + E(c.tipo) + (c.rotulo ? ' · ' + E(c.valor) : '') + '</small>' +
+            (href ? '<a href="' + E(href) + '" target="_blank" rel="noopener">' + txt + '</a>' : '<span>' + txt + '</span>') + '</div></li>';
+        }).join('') + '</ul>' +
+        '<p class="note">Fale direto com quem participou deste episódio.</p>' });
+    }
+
+    // o miolo precisa ter número par de páginas: completa com uma foto de bastidores
+    if ((pages.length - 1) % 2 === 1) {
+      pages.push({ cls: 'page-photo', html: PRISMA.frame('img/apresentadoras-sofa.jpg', 'Samira Said e Camila Bohm') +
+        '<div class="cap">Bastidores · Todos os ângulos. Todas as vozes.</div>' });
+    }
+
+    // última página: anúncio
+    sumario.push({ t: 'Sua história também merece um podcast', s: 'Faça parte', i: pages.length });
+    pages.push({ cls: 'page-adv', hard: true, html:
+      '<span class="adv-k">Faça parte do PRISMA</span>' +
+      '<h3>Sua história também merece <em>um podcast.</em> E uma revista.</h3>' +
+      '<ul class="adv-list">' +
+        '<li><i>1</i><div><b>Seu episódio</b>Gravação em estúdio, com vídeo e áudio no YouTube, Spotify e Apple Podcasts.</div></li>' +
+        '<li><i>2</i><div><b>Sua edição da Revista PRISMA</b>Uma revista dedicada à sua história, como esta que você está lendo.</div></li>' +
+        '<li><i>3</i><div><b>Presença nas redes</b>Cortes para Reels, TikTok e LinkedIn para você aparecer onde o seu público está.</div></li>' +
+      '</ul>' +
+      '<div class="adv-cta">' +
+        '<a href="mailto:' + PRISMA.EMAIL + '?subject=' + encodeURIComponent('Quero participar do PRISMA') + '">Quero participar</a>' +
+        '<a class="alt" href="' + PRISMA.INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a>' +
+        '<a class="alt" href="index.html#parcerias">Saiba mais</a>' +
+      '</div><div class="adv-foot">prismapodcast.com.br</div>' });
+
+    // sumário (página 2)
+    pages[1] = { folio: true, html: '<div class="toc-title">Nesta edição</div><div class="toc-sub">Edição ' + ed2(ATUAL) + (ep.convidado ? ' · ' + E(ep.convidado.split(',')[0]) : '') + '</div>' +
+      '<p style="margin-top:10px;-webkit-line-clamp:4">' + E(ep.resumo) + '</p>' +
+      '<ol>' + sumario.map(function (s) { return '<li><b>' + (s.i + 1) + '</b><span>' + E(s.t) + '<small>' + E(s.s) + '</small></span></li>'; }).join('') + '</ol>' };
+
+    // monta o HTML de cada página
+    var html = pages.map(function (p, i) {
+      var inner = p.cls === 'page-cover' ? p.html :
+        '<div class="page-in">' + p.html + (p.folio ? '<div class="folio"><span>' + ED + '</span><span>' + (i + 1) + '</span></div>' : '') + '</div>';
+      return '<div class="page ' + (p.cls || '') + '"' + (p.hard ? ' data-density="hard"' : '') + '>' + inner + '</div>';
+    }).join('');
+
+    // (re)cria o livro
+    if (FLIP) { try { FLIP.destroy(); } catch (e) {} FLIP = null; }
+    holder.innerHTML = '<div id="book"></div>';
+    var book = document.getElementById('book');
+    book.innerHTML = html;
+    var count = document.getElementById('count');
+    if (!window.St || !St.PageFlip) {
+      book.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(' + pw + 'px,1fr));gap:16px';
+      book.querySelectorAll('.page').forEach(function (pg) { pg.style.height = ph + 'px'; });
+      document.querySelector('.flip-ctrl').style.display = 'none';
+    } else {
+      FLIP = new St.PageFlip(book, { width: pw, height: ph, size: 'fixed', showCover: true, usePortrait: true, maxShadowOpacity: 0.45, mobileScrollSupport: false });
+      FLIP.loadFromHTML(book.querySelectorAll('.page'));
+      var upd = function () { count.textContent = (FLIP.getCurrentPageIndex() + 1) + ' / ' + FLIP.getPageCount(); };
+      FLIP.on('flip', upd); FLIP.on('changeOrientation', upd); upd();
+      document.getElementById('prev').onclick = function () { FLIP.flipPrev(); };
+      document.getElementById('next').onclick = function () { FLIP.flipNext(); };
+    }
+    if (rolar) document.getElementById('folhear').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---------- lista de matérias em estilo blog ---------- */
   function montarLista(posts) {
     var cats = {};
     posts.forEach(function (p) { if (p.categoria) cats[p.categoria] = (cats[p.categoria] || 0) + 1; });
@@ -148,7 +346,7 @@
     document.getElementById('secoes').innerHTML = nomes.map(function (c) {
       return '<li><button type="button" data-c="' + E(c) + '">' + E(c) + ' <span>' + cats[c] + '</span></button></li>';
     }).join('');
-
+    function selo(p) { return p.episodio ? '<span class="ed-badge">Ed. ' + ed2(p.episodio) + '</span>' : ''; }
     function render(cat) {
       var l = cat === 'Todas' ? posts : posts.filter(function (p) { return p.categoria === cat; });
       var dest = document.getElementById('destaque'), lista = document.getElementById('lista');
@@ -156,18 +354,14 @@
       var lead = l.filter(function (p) { return p.destaque; })[0] || l[0];
       var resto = l.filter(function (p) { return p !== lead; });
       dest.innerHTML =
-        '<a class="post-lead lift" href="' + PRISMA.postLink(lead) + '">' +
-          PRISMA.frame(lead.imagem, lead.titulo) +
-          '<div><span class="kicker-gold">' + E(lead.categoria) + '</span>' +
-          '<h2 class="serif-title">' + E(lead.titulo) + '</h2>' +
-          '<p>' + E(lead.resumo) + '</p>' +
+        '<a class="post-lead lift" href="' + PRISMA.postLink(lead) + '">' + PRISMA.frame(lead.imagem, lead.titulo) +
+          '<div><span class="kicker-gold">' + E(lead.categoria) + '</span>' + selo(lead) +
+          '<h2 class="serif-title">' + E(lead.titulo) + '</h2><p>' + E(lead.resumo) + '</p>' +
           '<div class="byline-s">Por <b>' + E(lead.autora || 'Redação PRISMA') + '</b> · ' + PRISMA.fmtDate(lead.data) + ' · ' + PRISMA.readTime(lead.corpo) + '</div></div></a>';
       lista.innerHTML = resto.map(function (p) {
-        return '<a class="post-row lift" href="' + PRISMA.postLink(p) + '">' +
-          PRISMA.frame(p.imagem, p.titulo) +
-          '<div><span class="kicker-gold">' + E(p.categoria) + '</span>' +
-          '<h3 class="serif-title">' + E(p.titulo) + '</h3>' +
-          '<p>' + E(p.resumo) + '</p>' +
+        return '<a class="post-row lift" href="' + PRISMA.postLink(p) + '">' + PRISMA.frame(p.imagem, p.titulo) +
+          '<div><span class="kicker-gold">' + E(p.categoria) + '</span>' + selo(p) +
+          '<h3 class="serif-title">' + E(p.titulo) + '</h3><p>' + E(p.resumo) + '</p>' +
           '<div class="byline-s">Por <b>' + E(p.autora || 'Redação PRISMA') + '</b> · ' + PRISMA.fmtDate(p.data) + ' · ' + PRISMA.readTime(p.corpo) + '</div></div></a>';
       }).join('');
     }

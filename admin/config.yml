@@ -35,8 +35,6 @@ collections:
         label: "Revista PRISMA (matérias)"
         file: data/revista.json
         fields:
-          - { name: edicao, label: "Edição atual (ex.: Edição 01 · Trimestral)", widget: string, required: false }
-          - { name: capa, label: "Capa da edição (abre o 'folhear a revista')", widget: image, required: false }
           - name: itens
             label: Matérias
             label_singular: matéria
@@ -45,6 +43,7 @@ collections:
             add_to_top: true
             fields:
               - { name: titulo, label: Título, widget: string }
+              - { name: episodio, label: "Episódio desta matéria (nº) — ela entra na revista dessa edição", widget: number, value_type: int, required: false, hint: "Ex.: 5 para o episódio #5. Deixe vazio se a matéria não for de um episódio." }
               - { name: data, label: Data, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
               - name: categoria
                 label: Categoria
@@ -104,3 +103,17 @@ collections:
               - { name: youtube, label: "Link no YouTube (clicar na capa leva para cá)", widget: string, required: false }
               - { name: spotify, label: "Link no Spotify", widget: string, required: false }
               - { name: apple, label: "Link no Apple Podcasts", widget: string, required: false }
+              - { name: revista_capa, label: "Capa da Revista desta edição (opcional)", widget: image, required: false, hint: "Se ficar vazio, o site monta uma capa automática com a foto e o título do episódio." }
+              - name: contatos
+                label: "Contatos do(a) entrevistado(a) (aparecem na revista)"
+                label_singular: contato
+                widget: list
+                required: false
+                summary: "{{fields.tipo}} · {{fields.valor}}"
+                fields:
+                  - name: tipo
+                    label: Tipo
+                    widget: select
+                    options: [Instagram, WhatsApp, E-mail, Site, LinkedIn, YouTube, TikTok, Telefone, Endereço, Outro]
+                  - { name: valor, label: "Contato (@, número, e-mail ou link)", widget: string }
+                  - { name: rotulo, label: "Nome que aparece (opcional, ex.: VT Beauty)", widget: string, required: false }

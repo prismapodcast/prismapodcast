@@ -189,7 +189,7 @@ var PRISMA = (function () {
     SPOTIFY: SPOTIFY, YOUTUBE: YOUTUBE, APPLE: APPLE, EMAIL: EMAIL, PLAY: PLAY, listen: listen,
     esc: esc, img: img, fmtDate: fmtDate, mount: mount,
     episodios: episodios, revista: revista, clipping: clipping, revistaInfo: revistaInfo,
-    frame: frame, readTime: readTime,
+    frame: frame, readTime: readTime, ICONS: ICONS, INSTAGRAM: INSTAGRAM,
     epCard: epCard, postCard: postCard, clipItem: clipItem,
     epLabel: epLabel, epLink: epLink, postLink: postLink
   };

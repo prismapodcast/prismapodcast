@@ -1,6 +1,4 @@
 {
-  "edicao": "Edição 01 · Trimestral",
-  "capa": "/img/uploads/revista_prisma_ed01.jpeg",
   "itens": [
     {
       "destaque": true,
@@ -13,7 +11,8 @@
       "resumo": "No episódio #5, a fundadora do VT Beauty contou como saiu da fábrica, recomeçou depois de uma enchente e montou uma equipe de 11 profissionais parceiras.",
       "titulo": "Vanessa Teixeira: de mãe aos 15 anos a dona de um salão de referência no Tatuapé",
       "autora": "Redação PRISMA",
-      "rascunho": false
+      "rascunho": false,
+      "episodio": 5
     },
     {
       "destaque": false,
@@ -26,7 +25,8 @@
       "resumo": "Samira Said e Camila Bohm discutem os excessos e as necessidades da vida conectada, e como retomar o controle do próprio tempo.",
       "titulo": "Redes sociais: quem controla quem? O que ficou da conversa do episódio #3",
       "autora": "Redação PRISMA",
-      "rascunho": false
+      "rascunho": false,
+      "episodio": 3
     },
     {
       "destaque": false,
@@ -50,7 +50,8 @@
       "resumo": "Dos encontros com gorilas aos cruzeiros pelo Nilo, Tati Nadal, da Sancatur, apresenta no PRISMA Podcast um continente de experiências que vão além da África do Sul.",
       "titulo": "A África que você ainda não imaginou conhecer",
       "autora": "Redação PRISMA",
-      "rascunho": false
+      "rascunho": false,
+      "episodio": 2
     },
     {
       "destaque": false,
