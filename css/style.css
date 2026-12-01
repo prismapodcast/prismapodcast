@@ -616,3 +616,11 @@ body.estr{background:var(--ink);color:#fff}
   .plat-grid{grid-template-columns:1fr}
   .plat-grid .plat:last-child{grid-column:auto}
 }
+
+/* home — miniaturas da Revista em formato de revista (3:4), inteiras e mais visíveis */
+.stack-item{grid-template-columns:minmax(0,1fr) 160px;align-items:stretch}
+.stack-item .frame.capa34{aspect-ratio:3/4;width:160px;align-self:start;border-radius:6px;box-shadow:0 8px 20px rgba(20,10,60,.18)}
+@media (max-width:640px){
+  .stack-item{grid-template-columns:minmax(0,1fr) 120px}
+  .stack-item .frame.capa34{width:120px}
+}
