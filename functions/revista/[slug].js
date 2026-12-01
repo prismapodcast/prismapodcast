@@ -31,7 +31,8 @@ export async function onRequest({ request, env, params }) {
   let imagem = ed.compartilhar;
   if (!imagem && await temImagem('/img/compartilhar/edicao-' + n + '.jpg')) imagem = '/img/compartilhar/edicao-' + n + '.jpg';
   if (!imagem) imagem = ed.capa || ed.imagem || ep.imagem || '/img/estudio-mesa.jpg';
-  const paisagem = /\/img\/compartilhar\//.test(imagem) || !!ed.compartilhar;
+  // só informa 1200x630 quando é o cartão de compartilhar (capas em pé não têm esse tamanho)
+  const paisagem = /\/img\/compartilhar\//.test(imagem);
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const link = url.origin + '/revista/edicao-' + n;
