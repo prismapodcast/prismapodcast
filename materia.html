@@ -43,7 +43,7 @@
           '<h1 class="h-xl">' + E(p.titulo) + '</h1>' +
           (p.resumo ? '<p class="lede">' + E(p.resumo) + '</p>' : '') +
           '<div class="byline">Por <b>' + E(p.autora || 'Redação PRISMA') + '</b> · ' + PRISMA.fmtDate(p.data) + ' · ' + PRISMA.readTime(p.corpo) +
-            (p.episodio ? ' · <a href="revista.html#edicao-' + Number(p.episodio) + '" style="color:var(--gold);font-weight:700">Folhear a Edição ' + (Number(p.episodio) < 10 ? '0' : '') + Number(p.episodio) + ' →</a>' : '') + '</div>' +
+            (p.episodio ? ' · <a href="/revista/edicao-' + Number(p.episodio) + '" style="color:var(--gold);font-weight:700">Folhear a Edição ' + (Number(p.episodio) < 10 ? '0' : '') + Number(p.episodio) + ' →</a>' : '') + '</div>' +
         '</header>' +
         (p.imagem ? '<figure class="article-cover">' + PRISMA.frame(p.imagem, p.legenda || p.titulo) +
           (p.legenda ? '<figcaption>' + E(p.legenda) + '</figcaption>' : '') + '</figure>' : '') +

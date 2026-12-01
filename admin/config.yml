@@ -43,6 +43,7 @@ collections:
             fields:
               - { name: numero, label: "Número da edição (= número do episódio)", widget: number, value_type: int, hint: "A edição 6 usa automaticamente os links e a foto do episódio #6." }
               - { name: capa, label: "Capa da revista (opcional)", widget: image, required: false, hint: "Se ficar vazia, o site monta uma capa automática com a foto e o título do episódio." }
+              - { name: compartilhar, label: "Imagem para compartilhar no WhatsApp/LinkedIn (opcional, 1200 x 630)", widget: image, required: false, hint: "É a miniatura que aparece quando alguém compartilha o link da edição. Se ficar vazia, o site usa a imagem pronta da edição ou a capa." }
               - { name: titulo, label: "Título da matéria", widget: string, required: false, hint: "Deixe vazio enquanto a matéria não estiver pronta: a revista mostra 'matéria em breve'." }
               - { name: data, label: "Data da matéria", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false }
               - name: categoria

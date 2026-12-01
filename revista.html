@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<!-- endereços relativos sempre a partir da raiz (a página também abre em /revista/edicao-N) -->
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revista PRISMA — PRISMA Podcast</title>
 <meta name="description" content="Revista PRISMA: uma edição para cada episódio do PRISMA Podcast. Folheie, leia a matéria e conheça os entrevistados.">
@@ -37,6 +39,12 @@
       <button type="button" id="prev" aria-label="Página anterior">← Anterior</button>
       <span class="count" id="count"></span>
       <button type="button" id="next" aria-label="Próxima página">Próxima →</button>
+    </div>
+    <div class="share-ed" aria-label="Compartilhar esta edição">
+      <span>Compartilhar esta edição</span>
+      <a id="sh-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="sh-li" target="_blank" rel="noopener">LinkedIn</a>
+      <button type="button" id="sh-copy">Copiar link</button>
     </div>
   </div>
 </section>
@@ -77,6 +85,7 @@
   var EPS = [], POSTS = [], ATUAL = null, FLIP = null, LARG = 0;
 
   function ed2(n) { return (Number(n) < 10 ? '0' : '') + Number(n); }
+  function linkEdicao(n) { return location.origin + '/revista/edicao-' + Number(n); }
 
   Promise.all([PRISMA.episodios(), PRISMA.revista(), PRISMA.edicoes()]).then(function (r) {
     // a banca mostra só as edições cadastradas no painel;
@@ -97,8 +106,16 @@
     });
     POSTS = r[1];
     montarBanca();
-    var m = location.hash.match(/edicao-(\d+)/);
+    // edição pedida no endereço: /revista/edicao-4 (link de compartilhar) ou #edicao-4
+    var m = location.pathname.match(/edicao-(\d+)/) || location.hash.match(/edicao-(\d+)/);
     abrirEdicao(m ? Number(m[1]) : (EPS[0] && Number(EPS[0].numero)), false);
+    if (m) setTimeout(function () { document.getElementById('folhear').scrollIntoView({ behavior: 'smooth' }); }, 400);
+    document.getElementById('sh-copy').onclick = function () {
+      var b = this, url = linkEdicao(ATUAL);
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
+        b.textContent = 'Link copiado!'; setTimeout(function () { b.textContent = 'Copiar link'; }, 2000);
+      }).catch(function () { prompt('Copie o link da edição:', url); });
+    };
     montarLista(POSTS);
     var t;
     addEventListener('resize', function () {
@@ -214,7 +231,12 @@
     var ep = EPS.filter(function (e) { return Number(e.numero) === n; })[0] || EPS[0];
     if (!ep) return;
     ATUAL = Number(ep.numero);
-    if (rolar) history.replaceState(null, '', '#edicao-' + ATUAL);
+    // o endereço da página passa a ser o link da edição (e os botões de compartilhar usam ele)
+    history.replaceState(null, '', '/revista/edicao-' + ATUAL);
+    var url = linkEdicao(ATUAL);
+    var txt = 'Revista PRISMA · Edição ' + ed2(ATUAL) + (ep.convidado ? ' · ' + ep.convidado.split(',')[0] : '') + ': ' + ep.titulo;
+    document.getElementById('sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt + '\n' + url);
+    document.getElementById('sh-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url);
     document.querySelectorAll('.ed-card').forEach(function (b) { b.classList.toggle('on', Number(b.getAttribute('data-n')) === ATUAL); });
     document.getElementById('capa-mini').innerHTML = capaHTML(ep);
 
