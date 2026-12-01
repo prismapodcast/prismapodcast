@@ -1,17 +1,6 @@
 {
   "itens": [
     {
-      "destaque": false,
-      "corpo": "Estar no mercado já não significa, necessariamente, estar no mercado digital. Muitos negócios consolidados, especialistas experientes e bons produtos ainda não conseguiram transformar sua trajetória, conhecimento e diferenciais em uma presença digital estratégica.\n\nÉ justamente nesse espaço que o PRISMA Podcast pretende atuar. Apresentado pelas jornalistas Samira Said e Camila Bohm, o projeto nasce com uma proposta que vai além da entrevista, transformar histórias, conhecimento, produtos, serviços, negócios e experiências em conteúdo e distribuí-los por diferentes plataformas digitais.\n\n\n\n## Um primeiro caminho para a comunicação\n\nO PRISMA Podcast foi criado também para aproximar desse universo empresas, marcas, empreendedores, profissionais e especialistas que ainda não conseguiram dar esse primeiro passo ou que precisam fortalecer sua presença digital.\n\nA proposta é identificar aquilo que cada participante tem de relevante para contar e transformar esse conhecimento em uma pauta profissional, conduzida em formato de entrevista e posteriormente desdobrada em diferentes conteúdos digitais.\n\n\n\n## Um conteúdo, diferentes plataformas\n\nO episódio completo é exibido no YouTube, com publicação também no Spotify. Os principais momentos da conversa são transformados em cortes e conteúdos distribuídos ao longo da semana nas plataformas do projeto.\n\nDessa forma, uma empresa ou profissional que ainda não tenha uma estrutura própria de produção digital pode iniciar essa presença a partir de um conteúdo profissional, enquanto quem já atua nas redes encontra novas possibilidades para apresentar sua experiência.",
-      "data": "2026-10-12",
-      "imagem": "/img/uploads/camilaesamira_01.jpeg",
-      "categoria": "Negócios",
-      "resumo": "Como o PRISMA Podcast conecta empresas, marcas e profissionais a novas possibilidades de comunicação.",
-      "titulo": "Uma porta de entrada para o digital",
-      "autora": "Redação PRISMA",
-      "rascunho": false
-    },
-    {
       "destaque": true,
       "corpo": "Mãe aos 15 anos e trabalhando em uma fábrica de plásticos, **Vanessa Teixeira** encontrou na estética mais do que uma profissão: encontrou um caminho para a independência.\n\nNo episódio #5 do PRISMA Podcast, a fundadora do **VT Beauty** dividiu com Samira Said e Camila Bohm os bastidores dessa trajetória.\n\n## Da fábrica ao primeiro espaço próprio\n\nA rotina dupla entre a fábrica e os primeiros cursos na área da beleza, o foco no alongamento de unhas e as primeiras metas marcaram o começo. Depois vieram a especialização como instrutora e o primeiro espaço próprio, em Suzano.\n\n## Recomeçar depois da enchente\n\nUm dos momentos mais fortes da conversa foi o relato da enchente que obrigou Vanessa a recomeçar. Fé, superação e a decisão de levar o negócio para o Tatuapé mudaram a história.\n\n> Começar do zero exige disciplina, rede de apoio e coragem para dar o próximo passo.\n\n## Liderança e cultura de parceria\n\nHoje, Vanessa lidera uma equipe de 11 profissionais parceiras e fala sobre gestão, experiência do cliente, inteligência emocional e os limites necessários para construir uma cultura saudável.\n\n[Ouça o episódio completo no Spotify](https://open.spotify.com/episode/4EJxhY0yFkRH6wquW0AyOD)",
       "data": "2026-11-24",
@@ -34,6 +23,17 @@
       "legenda": "",
       "resumo": "Samira Said e Camila Bohm discutem os excessos e as necessidades da vida conectada, e como retomar o controle do próprio tempo.",
       "titulo": "Redes sociais: quem controla quem? O que ficou da conversa do episódio #3",
+      "autora": "Redação PRISMA",
+      "rascunho": false
+    },
+    {
+      "destaque": false,
+      "corpo": "Estar no mercado já não significa, necessariamente, estar no mercado digital. Muitos negócios consolidados, especialistas experientes e bons produtos ainda não conseguiram transformar sua trajetória, conhecimento e diferenciais em uma presença digital estratégica.\n\nÉ justamente nesse espaço que o PRISMA Podcast pretende atuar. Apresentado pelas jornalistas Samira Said e Camila Bohm, o projeto nasce com uma proposta que vai além da entrevista, transformar histórias, conhecimento, produtos, serviços, negócios e experiências em conteúdo e distribuí-los por diferentes plataformas digitais.\n\n\n\n## Um primeiro caminho para a comunicação\n\nO PRISMA Podcast foi criado também para aproximar desse universo empresas, marcas, empreendedores, profissionais e especialistas que ainda não conseguiram dar esse primeiro passo ou que precisam fortalecer sua presença digital.\n\nA proposta é identificar aquilo que cada participante tem de relevante para contar e transformar esse conhecimento em uma pauta profissional, conduzida em formato de entrevista e posteriormente desdobrada em diferentes conteúdos digitais.\n\n\n\n## Um conteúdo, diferentes plataformas\n\nO episódio completo é exibido no YouTube, com publicação também no Spotify. Os principais momentos da conversa são transformados em cortes e conteúdos distribuídos ao longo da semana nas plataformas do projeto.\n\nDessa forma, uma empresa ou profissional que ainda não tenha uma estrutura própria de produção digital pode iniciar essa presença a partir de um conteúdo profissional, enquanto quem já atua nas redes encontra novas possibilidades para apresentar sua experiência.",
+      "data": "2026-10-12",
+      "imagem": "/img/uploads/camilaesamira_01.jpeg",
+      "categoria": "Negócios",
+      "resumo": "Como o PRISMA Podcast conecta empresas, marcas e profissionais a novas possibilidades de comunicação.",
+      "titulo": "Uma porta de entrada para o digital",
       "autora": "Redação PRISMA",
       "rascunho": false
     },
