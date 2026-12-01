@@ -16,6 +16,7 @@ var PRISMA = (function () {
     ['episodios.html', 'Episódios', 'episodios'],
     ['revista.html', 'Revista PRISMA', 'revista'],
     ['clipping.html', 'Clipping', 'clipping'],
+    ['estrutura.html', 'Nossa Estrutura', 'estrutura'],
     ['index.html#apresentadoras', 'Apresentadoras', 'apresentadoras'],
     ['index.html#parcerias', 'Parcerias', 'parcerias'],
     ['index.html#contato', 'Contato', 'contato']
@@ -67,7 +68,8 @@ var PRISMA = (function () {
       var avulsas = r[0];
       var dasEdicoes = r[1].filter(function (e) { return e.titulo; }).map(function (e) {
         return { titulo: e.titulo, slug: e.slug, data: e.data, categoria: e.categoria || 'Episódios', autora: e.autora,
-          imagem: e.imagem, legenda: e.legenda, resumo: e.resumo, corpo: e.corpo, episodio: Number(e.numero) };
+          // sem foto própria, a matéria usa a capa da revista da edição
+          imagem: e.imagem || e.capa, legenda: e.legenda, resumo: e.resumo, corpo: e.corpo, episodio: Number(e.numero) };
       });
       var l = dasEdicoes.concat(avulsas);
       l.forEach(function (p) { p.slug = p.slug ? slugify(p.slug) : slugify(p.titulo); });
@@ -148,7 +150,7 @@ var PRISMA = (function () {
         '<div><img src="img/prisma-logo.png" alt="PRISMA Podcast"><p>Conteúdo, negócios e comunicação. Com Camila Bohm e Samira Said.</p></div>' +
         '<div><h4>Navegar</h4><ul>' +
           '<li><a href="episodios.html">Episódios</a></li><li><a href="revista.html">Revista PRISMA</a></li>' +
-          '<li><a href="clipping.html">Clipping</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
+          '<li><a href="clipping.html">Clipping</a></li><li><a href="estrutura.html">Nossa Estrutura</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
         '<div><h4>Ouvir e seguir</h4><ul>' +
           '<li><a href="' + YOUTUBE + '" target="_blank" rel="noopener">YouTube</a></li>' +
           '<li><a href="' + SPOTIFY + '" target="_blank" rel="noopener">Spotify</a></li>' +

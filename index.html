@@ -18,25 +18,39 @@
 
 <main>
 
-<!-- ===== EPISÓDIOS (bloco escuro, como a "Edição da semana") ===== -->
-<section class="dark feature" id="episodios">
+<!-- ===== SOBRE O PRISMA (abertura da home) ===== -->
+<section class="dark home-hero">
+  <div class="wrap home-hero-grid">
+    <div>
+      <span class="kicker">PRISMA Podcast</span>
+      <h1>Uma conversa pode<em>mudar seu jeito de enxergar o mundo.</em></h1>
+      <p>Tem história que inspira. Tem pergunta que faz pensar. E tem conversa que abre espaço para enxergar além. No PRISMA, Samira Said e Camila Bohm reúnem negócios, tecnologia, comportamento e histórias de vida, sempre por mais de um ângulo.</p>
+      <div class="platforms" style="margin-top:26px">
+        <a class="btn btn-prism" href="episodios.html">Assista aos episódios</a>
+        <a class="btn btn-ghost" href="estrutura.html">Conheça nossa estrutura</a>
+      </div>
+      <ul class="hero-pilares">
+        <li><b>Um tema</b><span>diferentes perspectivas</span></li>
+        <li><b>Histórias reais</b><span>de quem vive o assunto</span></li>
+        <li><b>Episódio + revista</b><span>vídeo, áudio, cortes e uma edição da Revista PRISMA</span></li>
+      </ul>
+    </div>
+    <figure class="hero-foto"><img src="img/estrutura/apresentadoras-lounge.jpg" alt="Camila Bohm e Samira Said no estúdio do PRISMA"></figure>
+  </div>
+</section>
+
+<!-- ===== ÚLTIMOS EPISÓDIOS (fileira compacta) ===== -->
+<section class="block" id="episodios">
   <div class="wrap">
-    <div class="feature-box">
-      <div class="sec-head">
-        <h2 class="sec-title">Episódios</h2>
-        <a class="sec-link" href="episodios.html">Todos os episódios →</a>
-      </div>
-      <div class="feature-grid">
-        <div id="ep-lead"></div>
-        <div class="feature-side">
-          <div id="ep-side" style="display:grid;gap:16px"></div>
-          <div class="platforms">
-            <a class="btn btn-prism" href="https://www.youtube.com/@prisma_podcast" target="_blank" rel="noopener">Inscreva-se no YouTube</a>
-            <a class="btn btn-ghost" href="https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju" target="_blank" rel="noopener">Spotify</a>
-            <a class="btn btn-ghost" href="https://podcasts.apple.com/br/podcast/prisma-podcast/id6813666456" target="_blank" rel="noopener">Apple Podcasts</a>
-          </div>
-        </div>
-      </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Últimos episódios</h2>
+      <a class="sec-link" href="episodios.html">Todos os episódios →</a>
+    </div>
+    <div class="cards4" id="ep-row"></div>
+    <div class="platforms" style="margin-top:22px">
+      <a class="btn btn-line" href="https://www.youtube.com/@prisma_podcast" target="_blank" rel="noopener">Inscreva-se no YouTube</a>
+      <a class="btn btn-line" href="https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju" target="_blank" rel="noopener">Spotify</a>
+      <a class="btn btn-line" href="https://podcasts.apple.com/br/podcast/prisma-podcast/id6813666456" target="_blank" rel="noopener">Apple Podcasts</a>
     </div>
   </div>
 </section>
@@ -58,6 +72,18 @@
       </aside>
     </div>
   </div>
+</section>
+
+<!-- ===== BANNER DE PARCERIAS ===== -->
+<section class="wrap" style="margin-bottom:44px">
+  <a class="banner-parc" href="#parcerias" aria-label="Sua marca pode ser a nossa próxima grande conversa">
+    <img src="img/estrutura/banner-parcerias.jpg" alt="Sua marca pode ser a nossa próxima grande conversa. Conecte seu produto, serviço ou propósito a novas perspectivas." loading="lazy">
+  </a>
+  <a class="banner-parc-mob" href="#parcerias">
+    <strong>Sua marca pode ser a nossa <em>próxima grande conversa.</em></strong>
+    <span>Conecte seu produto, serviço ou propósito a novas perspectivas.</span>
+    <b>Conheça as parcerias →</b>
+  </a>
 </section>
 
 <!-- ===== APRESENTADORAS ===== -->
@@ -140,26 +166,9 @@
   PRISMA.mount('inicio');
   var E = PRISMA.esc;
 
-  // Episódios: o mais recente em destaque + os 3 anteriores ao lado
+  // Episódios: os 4 mais recentes em uma fileira compacta
   PRISMA.episodios().then(function (eps) {
-    if (!eps.length) return;
-    var e = eps[0];
-    // imagem e título levam ao YouTube; abaixo, botões YouTube / Spotify / Apple
-    document.getElementById('ep-lead').innerHTML =
-      '<div class="feature-lead">' +
-        '<a class="ep-lift" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
-          '<div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '">' + PRISMA.PLAY + '</div></a>' +
-        PRISMA.listen(e) +
-        '<span class="kicker" style="margin-top:16px">' + PRISMA.epLabel(e) + ' · ' + E(e.tema) + (e.duracao ? ' · ' + E(e.duracao) : '') + '</span>' +
-        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><h3 class="h-lg">' + E(e.titulo) + '</h3></a>' +
-        '<p>' + E(e.resumo) + '</p></div>';
-    document.getElementById('ep-side').innerHTML = eps.slice(1, 4).map(function (e) {
-      return '<div class="side-card">' +
-        '<a class="ep-lift" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '" loading="lazy"><span class="badge">' + PRISMA.epLabel(e) + '</span></div></a>' +
-        '<div><span class="kicker">' + E(e.tema) + '</span>' +
-        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><h4 class="h-sm" style="margin-top:4px">' + E(e.titulo) + '</h4></a>' +
-        PRISMA.listen(e, true) + '</div></div>';
-    }).join('');
+    document.getElementById('ep-row').innerHTML = eps.slice(0, 4).map(PRISMA.epCard).join('');
   });
 
   // Revista: matéria em destaque + 3 na pilha
