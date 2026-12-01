@@ -1,11 +1,11 @@
 # Painel de conteúdo do PRISMA (Decap CMS)
 # Acesse em: https://SEU-SITE/admin
 #
-# ANTES DE USAR: troque "SEU-USUARIO-GITHUB/prisma-site" pelo nome
-# do repositório no GitHub onde o site está guardado (veja o LEIA-ME.md).
+# Repositório do site no GitHub:
+# github.com/prismapodcast/prisma-site
 backend:
   name: github
-  repo: SEU-USUARIO-GITHUB/prisma-site
+  repo: prismapodcast/prisma-site
   branch: main
   commit_messages:
     update: "Atualiza {{collection}}"
