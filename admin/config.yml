@@ -7,12 +7,11 @@ backend:
   name: github
   repo: prismapodcast/prismapodcast
   branch: main
+  # login pelo próprio site (Cloudflare Pages Functions em /functions/api)
+  base_url: https://prismapodcast.com.br
+  auth_endpoint: api/auth
   commit_messages:
     update: "Atualiza {{collection}}"
-
-# Para testar o painel no próprio computador (opcional):
-# rode "npx decap-server" na pasta do site e abra /admin
-local_backend: true
 
 locale: pt
 site_url: https://prismapodcast.com.br
