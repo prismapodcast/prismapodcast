@@ -1,0 +1,13 @@
+{
+  "itens": [
+    {
+      "titulo": "EXEMPLO: troque este item pela primeira matéria que citou o PRISMA",
+      "veiculo": "Nome do veículo",
+      "sobre": "PRISMA Podcast",
+      "data": "2026-11-20",
+      "link": "https://prismapodcast.com.br",
+      "imagem": "",
+      "resumo": "Aqui vai um resumo curto da matéria. Apague este exemplo no painel quando cadastrar o primeiro clipping de verdade."
+    }
+  ]
+}

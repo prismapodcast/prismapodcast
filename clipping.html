@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipping — PRISMA Podcast</title>
+<meta name="description" content="O PRISMA Podcast, Samira Said e Camila Bohm na imprensa.">
+<link rel="icon" href="img/prisma-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Na imprensa</span>
+    <h1 class="h-xl" style="margin-top:8px">Clipping</h1>
+    <p>O que a imprensa e outros canais publicaram sobre o PRISMA Podcast, Samira Said e Camila Bohm.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filters" id="filtros" role="group" aria-label="Filtrar por assunto">
+    <button class="chip on" data-c="Todos">Todos</button>
+    <button class="chip" data-c="PRISMA Podcast">PRISMA Podcast</button>
+    <button class="chip" data-c="Samira Said">Samira Said</button>
+    <button class="chip" data-c="Camila Bohm">Camila Bohm</button>
+  </div>
+  <div class="clip-list" id="lista"></div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+  PRISMA.mount('clipping');
+  PRISMA.clipping().then(function (itens) {
+    var lista = document.getElementById('lista'), filtros = document.getElementById('filtros');
+    function render(c) {
+      var l = c === 'Todos' ? itens : itens.filter(function (i) { return i.sobre === c; });
+      lista.innerHTML = l.length ? l.map(PRISMA.clipItem).join('') : '<p class="empty">Nenhuma matéria cadastrada aqui ainda.</p>';
+    }
+    filtros.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.chip'); if (!b) return;
+      filtros.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      render(b.getAttribute('data-c'));
+    });
+    render('Todos');
+  });
+</script>
+</body>
+</html>

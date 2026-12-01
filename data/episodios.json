@@ -1,0 +1,70 @@
+{
+  "itens": [
+    {
+      "numero": 5,
+      "titulo": "Uma empresária em busca dos seus sonhos: Vanessa Teixeira vai te inspirar",
+      "convidado": "Vanessa Teixeira, fundadora do VT Beauty",
+      "tema": "Empreendedorismo",
+      "duracao": "53 min",
+      "resumo": "Mãe aos 15 anos e operária de fábrica, Vanessa transformou a paixão pela estética em um negócio de referência no Tatuapé. Uma conversa sobre começar do zero, enfrentar perdas e liderança feminina.",
+      "imagem": "img/episodios/ep05.jpg",
+      "spotify": "https://open.spotify.com/episode/4EJxhY0yFkRH6wquW0AyOD",
+      "youtube": ""
+    },
+    {
+      "numero": 4,
+      "titulo": "De conferente de supermercado a CEO: a jornada de Francisco Barral",
+      "convidado": "Francisco Barral, CEO da Quick Pan",
+      "tema": "Negócios",
+      "duracao": "1h 8min",
+      "resumo": "Francisco conta como saiu do chão do supermercado para comandar uma empresa do setor alimentício: empreendedorismo, superação e os desafios do caminho.",
+      "imagem": "img/episodios/ep04.jpg",
+      "spotify": "https://open.spotify.com/episode/4hMz7zFi5pMUctCRDp3y6Q",
+      "youtube": ""
+    },
+    {
+      "numero": 3,
+      "titulo": "Redes sociais: quem controla quem?",
+      "convidado": "",
+      "tema": "Comportamento",
+      "duracao": "",
+      "resumo": "Você escolhe como usa o seu tempo ou passa mais tempo conectado do que gostaria? Samira Said e Camila Bohm conversam sobre os excessos e as necessidades da vida nas redes.",
+      "imagem": "img/episodios/ep03.jpg",
+      "spotify": "https://open.spotify.com/episode/5jx9lDvHGFwPEgmXQIU3Bh",
+      "youtube": ""
+    },
+    {
+      "numero": 2,
+      "titulo": "Sua próxima viagem será para a África! Tati Nadal vai te convencer",
+      "convidado": "Tati Nadal, CEO da SancaTur",
+      "tema": "Turismo",
+      "duracao": "58 min",
+      "resumo": "Gorilas, lodges exclusivos e um safári de verdade. Uma conversa que faz você se perguntar: por que eu nunca pensei nisso antes?",
+      "imagem": "img/episodios/ep02.jpg",
+      "spotify": "https://open.spotify.com/episode/6EMdA8Grc0Waq89XpoeXgs",
+      "youtube": ""
+    },
+    {
+      "numero": 1,
+      "titulo": "Inteligência artificial vai mudar o seu trabalho?",
+      "convidado": "",
+      "tema": "Tecnologia",
+      "duracao": "1h 2min",
+      "resumo": "A IA vai substituir empregos ou transformar a forma como trabalhamos? No primeiro episódio, Samira Said e Camila Bohm conversam sobre inteligência artificial e o futuro do trabalho.",
+      "imagem": "img/ep01-ia.jpg",
+      "spotify": "https://open.spotify.com/episode/2lQJ65y9mLRC2xQN16H30f",
+      "youtube": ""
+    },
+    {
+      "numero": 0,
+      "titulo": "Vem aí o PRISMA: todos os ângulos, todas as vozes",
+      "convidado": "",
+      "tema": "Trailer",
+      "duracao": "",
+      "resumo": "Um espaço para conversas, ideias e diferentes perspectivas sobre tecnologia, inovação, negócios, comunicação e sociedade.",
+      "imagem": "img/estudio-mesa.jpg",
+      "spotify": "https://open.spotify.com/episode/0UuWVn7tSmav41rVzDD9Dr",
+      "youtube": ""
+    }
+  ]
+}

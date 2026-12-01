@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revista PRISMA — PRISMA Podcast</title>
+<meta name="description" content="Revista PRISMA: matérias, entrevistas e bastidores do PRISMA Podcast.">
+<link rel="icon" href="img/prisma-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Notícias e bastidores</span>
+    <h1 class="h-xl" style="margin-top:8px">Revista PRISMA</h1>
+    <p>Matérias, entrevistas e histórias que vão além do microfone, escritas pela equipe do PRISMA.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="filters" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+  <div id="destaque"></div>
+  <div class="cards3" id="lista" style="margin-top:34px"></div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+  PRISMA.mount('revista');
+  var E = PRISMA.esc;
+  PRISMA.revista().then(function (posts) {
+    var cats = ['Todas'];
+    posts.forEach(function (p) { if (p.categoria && cats.indexOf(p.categoria) < 0) cats.push(p.categoria); });
+    var filtros = document.getElementById('filtros');
+    filtros.innerHTML = cats.map(function (c, i) {
+      return '<button class="chip' + (i ? '' : ' on') + '" data-c="' + E(c) + '">' + E(c) + '</button>';
+    }).join('');
+
+    function render(cat) {
+      var l = cat === 'Todas' ? posts : posts.filter(function (p) { return p.categoria === cat; });
+      var dest = document.getElementById('destaque'), lista = document.getElementById('lista');
+      if (!l.length) { dest.innerHTML = ''; lista.innerHTML = '<p class="empty">Nenhuma matéria nesta categoria ainda.</p>'; return; }
+      var lead = l.filter(function (p) { return p.destaque; })[0] || l[0];
+      l = [lead].concat(l.filter(function (p) { return p !== lead; }));
+      dest.innerHTML =
+        '<a class="news-grid" style="grid-template-columns:1.3fr 1fr;align-items:center" href="' + PRISMA.postLink(lead) + '">' +
+          '<div class="thumb r169"><img src="' + E(PRISMA.img(lead.imagem)) + '" alt=""></div>' +
+          '<div><span class="kicker">' + E(lead.categoria) + '</span>' +
+          '<h2 class="h-lg" style="margin-top:10px">' + E(lead.titulo) + '</h2>' +
+          '<p style="color:var(--muted);margin-top:12px;font-size:17px">' + E(lead.resumo) + '</p>' +
+          '<div class="meta">' + E(lead.autora || 'Redação PRISMA') + ' · ' + PRISMA.fmtDate(lead.data) + '</div></div></a>';
+      lista.innerHTML = l.slice(1).map(PRISMA.postCard).join('');
+    }
+    filtros.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.chip'); if (!b) return;
+      filtros.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      render(b.getAttribute('data-c'));
+    });
+    render('Todas');
+  });
+</script>
+</body>
+</html>

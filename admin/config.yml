@@ -1,0 +1,103 @@
+# Painel de conteúdo do PRISMA (Decap CMS)
+# Acesse em: https://SEU-SITE/admin
+#
+# ANTES DE USAR: troque "SEU-USUARIO-GITHUB/prisma-site" pelo nome
+# do repositório no GitHub onde o site está guardado (veja o LEIA-ME.md).
+backend:
+  name: github
+  repo: SEU-USUARIO-GITHUB/prisma-site
+  branch: main
+  commit_messages:
+    update: "Atualiza {{collection}}"
+
+# Para testar o painel no próprio computador (opcional):
+# rode "npx decap-server" na pasta do site e abra /admin
+local_backend: true
+
+locale: pt
+site_url: https://prismapodcast.com.br
+display_url: https://prismapodcast.com.br
+logo_url: /img/prisma-logo.png
+
+# Onde as fotos enviadas pelo painel ficam guardadas
+media_folder: img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: conteudo
+    label: Conteúdo do site
+    editor:
+      preview: false
+    files:
+
+      # ---------------- REVISTA PRISMA ----------------
+      - name: revista
+        label: "Revista PRISMA (matérias)"
+        file: data/revista.json
+        fields:
+          - name: itens
+            label: Matérias
+            label_singular: matéria
+            widget: list
+            summary: "{{fields.data}} · {{fields.titulo}}"
+            add_to_top: true
+            fields:
+              - { name: titulo, label: Título, widget: string }
+              - { name: data, label: Data, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - name: categoria
+                label: Categoria
+                widget: select
+                options: [Episódios, Empreendedorismo, Negócios, Tecnologia, Comunicação, Comportamento, Turismo, Bastidores, Eventos, Notícias]
+              - { name: autora, label: "Autor(a)", widget: string, default: "Redação PRISMA" }
+              - { name: imagem, label: "Foto de capa", widget: image, required: false }
+              - { name: legenda, label: "Legenda da foto", widget: string, required: false }
+              - { name: resumo, label: "Resumo (aparece na lista e abaixo do título)", widget: text }
+              - { name: corpo, label: "Texto da matéria", widget: markdown, hint: "Use os botões para negrito, títulos, links e para inserir imagens no meio do texto." }
+              - { name: destaque, label: "Destacar no topo da Revista?", widget: boolean, default: false, required: false }
+              - { name: rascunho, label: "Rascunho (não aparece no site)", widget: boolean, default: false, required: false }
+              - { name: slug, label: "Endereço da página (opcional)", widget: string, required: false, hint: "Deixe em branco para gerar a partir do título. Depois de publicar, não mude, para não quebrar links já compartilhados." }
+
+      # ---------------- CLIPPING ----------------
+      - name: clipping
+        label: "Clipping (na imprensa)"
+        file: data/clipping.json
+        fields:
+          - name: itens
+            label: Matérias na imprensa
+            label_singular: clipping
+            widget: list
+            summary: "{{fields.data}} · {{fields.veiculo}} · {{fields.titulo}}"
+            add_to_top: true
+            fields:
+              - { name: titulo, label: "Título da matéria", widget: string }
+              - { name: veiculo, label: "Veículo (jornal, site, rádio, TV…)", widget: string }
+              - name: sobre
+                label: "A matéria fala sobre"
+                widget: select
+                options: ["PRISMA Podcast", "Samira Said", "Camila Bohm"]
+              - { name: data, label: "Data de publicação", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+              - { name: link, label: "Link da matéria", widget: string }
+              - { name: imagem, label: "Imagem (opcional: print ou logo do veículo)", widget: image, required: false }
+              - { name: resumo, label: "Resumo curto (opcional)", widget: text, required: false }
+
+      # ---------------- EPISÓDIOS ----------------
+      - name: episodios
+        label: "Episódios"
+        file: data/episodios.json
+        fields:
+          - name: itens
+            label: Episódios
+            label_singular: episódio
+            widget: list
+            summary: "#{{fields.numero}} · {{fields.titulo}}"
+            add_to_top: true
+            fields:
+              - { name: numero, label: "Número (0 = trailer)", widget: number, value_type: int }
+              - { name: titulo, label: Título, widget: string }
+              - { name: convidado, label: "Convidado(a)", widget: string, required: false }
+              - { name: tema, label: Tema, widget: string }
+              - { name: duracao, label: "Duração (ex.: 58 min)", widget: string, required: false }
+              - { name: resumo, label: Resumo, widget: text }
+              - { name: imagem, label: "Capa (16:9)", widget: image }
+              - { name: spotify, label: "Link no Spotify", widget: string }
+              - { name: youtube, label: "Link no YouTube (opcional)", widget: string, required: false }

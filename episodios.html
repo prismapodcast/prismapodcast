@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episódios — PRISMA Podcast</title>
+<meta name="description" content="Todos os episódios do PRISMA Podcast, com Samira Said e Camila Bohm.">
+<link rel="icon" href="img/prisma-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="kicker">Ouça e assista</span>
+    <h1 class="h-xl" style="margin-top:8px">Episódios</h1>
+    <p>Um tema por episódio, observado por diferentes ângulos. Ouça no Spotify ou assista no YouTube.</p>
+    <div class="platforms" style="margin-top:18px">
+      <a class="btn btn-prism" href="https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju" target="_blank" rel="noopener">Seguir no Spotify</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap block">
+  <div class="cards3" id="lista"></div>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+  PRISMA.mount('episodios');
+  PRISMA.episodios().then(function (eps) {
+    document.getElementById('lista').innerHTML = eps.length
+      ? eps.map(function (e) { return PRISMA.epCard(e); }).join('')
+      : '<p class="empty">Nenhum episódio cadastrado ainda.</p>';
+  });
+</script>
+</body>
+</html>
