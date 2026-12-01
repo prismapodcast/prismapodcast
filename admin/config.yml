@@ -35,6 +35,8 @@ collections:
         label: "Revista PRISMA (matérias)"
         file: data/revista.json
         fields:
+          - { name: edicao, label: "Edição atual (ex.: Edição 01 · Trimestral)", widget: string, required: false }
+          - { name: capa, label: "Capa da edição (abre o 'folhear a revista')", widget: image, required: false }
           - name: itens
             label: Matérias
             label_singular: matéria

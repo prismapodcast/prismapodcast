@@ -61,6 +61,25 @@ var PRISMA = (function () {
     });
   }
   function clipping() { return load('clipping').then(function (l) { return l.sort(byDateDesc); }); }
+  // dados gerais da Revista (nome da edição e capa), cadastrados no painel
+  function revistaInfo() {
+    return fetch('data/revista.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+      .then(function (j) { return { edicao: j.edicao || '', capa: j.capa || '' }; })
+      .catch(function () { return { edicao: '', capa: '' }; });
+  }
+
+  // moldura: mostra a foto INTEIRA (sem corte); o espaço que sobra é preenchido
+  // com a própria foto desfocada, como em revista
+  function frame(src, alt, cls) {
+    if (!src) return '<div class="frame ' + (cls || '') + ' empty"></div>';
+    var s = esc(img(src));
+    return '<div class="frame ' + (cls || '') + '"><img class="frame-bg" src="' + s + '" alt="" aria-hidden="true" loading="lazy">' +
+      '<img class="frame-img" src="' + s + '" alt="' + esc(alt || '') + '" loading="lazy"></div>';
+  }
+  function readTime(t) {
+    var w = String(t || '').split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.round(w / 200)) + ' min de leitura';
+  }
 
   var PLAY = ''; // botão de play removido: a capa sobe ao passar o mouse
   function epLabel(e) { return Number(e.numero) === 0 ? 'Trailer' : 'Episódio #' + esc(e.numero); }
@@ -169,7 +188,8 @@ var PRISMA = (function () {
   return {
     SPOTIFY: SPOTIFY, YOUTUBE: YOUTUBE, APPLE: APPLE, EMAIL: EMAIL, PLAY: PLAY, listen: listen,
     esc: esc, img: img, fmtDate: fmtDate, mount: mount,
-    episodios: episodios, revista: revista, clipping: clipping,
+    episodios: episodios, revista: revista, clipping: clipping, revistaInfo: revistaInfo,
+    frame: frame, readTime: readTime,
     epCard: epCard, postCard: postCard, clipItem: clipItem,
     epLabel: epLabel, epLink: epLink, postLink: postLink
   };

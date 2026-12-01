@@ -6,11 +6,11 @@
 <title>Revista PRISMA — PRISMA Podcast</title>
 <link rel="icon" href="img/prisma-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 </head>
-<body>
+<body class="mag">
 <div id="site-header"></div>
 
 <main id="materia"><p class="article">Carregando…</p></main>
@@ -42,9 +42,9 @@
           '<a class="kicker" href="revista.html">Revista PRISMA · ' + E(p.categoria) + '</a>' +
           '<h1 class="h-xl">' + E(p.titulo) + '</h1>' +
           (p.resumo ? '<p class="lede">' + E(p.resumo) + '</p>' : '') +
-          '<div class="byline">Por <b>' + E(p.autora || 'Redação PRISMA') + '</b> · ' + PRISMA.fmtDate(p.data) + '</div>' +
+          '<div class="byline">Por <b>' + E(p.autora || 'Redação PRISMA') + '</b> · ' + PRISMA.fmtDate(p.data) + ' · ' + PRISMA.readTime(p.corpo) + '</div>' +
         '</header>' +
-        (p.imagem ? '<figure class="article-cover"><img src="' + E(PRISMA.img(p.imagem)) + '" alt="' + E(p.legenda || '') + '">' +
+        (p.imagem ? '<figure class="article-cover">' + PRISMA.frame(p.imagem, p.legenda || p.titulo) +
           (p.legenda ? '<figcaption>' + E(p.legenda) + '</figcaption>' : '') + '</figure>' : '') +
         '<div class="article"><div class="prose">' + corpo + '</div>' +
           '<div class="share"><strong style="font-size:14px;align-self:center">Compartilhe:</strong>' +
@@ -55,7 +55,12 @@
     var outras = posts.filter(function (x) { return x !== p; }).slice(0, 3);
     if (outras.length) {
       document.getElementById('mais').hidden = false;
-      document.getElementById('mais-lista').innerHTML = outras.map(PRISMA.postCard).join('');
+      document.getElementById('mais-lista').innerHTML = outras.map(function (o) {
+        return '<a class="card lift" href="' + PRISMA.postLink(o) + '">' + PRISMA.frame(o.imagem, o.titulo, 'r43') +
+          '<span class="kicker-gold" style="margin-top:12px">' + E(o.categoria) + '</span>' +
+          '<h3 class="serif-title" style="font-size:20px;margin-top:6px">' + E(o.titulo) + '</h3>' +
+          '<div class="byline-s">' + PRISMA.fmtDate(o.data) + '</div></a>';
+      }).join('');
     }
   });
 </script>
