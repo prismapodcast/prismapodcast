@@ -147,7 +147,7 @@
     // imagem e título levam ao YouTube; abaixo, botões YouTube / Spotify / Apple
     document.getElementById('ep-lead').innerHTML =
       '<div class="feature-lead">' +
-        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
+        '<a class="ep-lift" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
           '<div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '">' + PRISMA.PLAY + '</div></a>' +
         PRISMA.listen(e) +
         '<span class="kicker" style="margin-top:16px">' + PRISMA.epLabel(e) + ' · ' + E(e.tema) + (e.duracao ? ' · ' + E(e.duracao) : '') + '</span>' +
@@ -155,7 +155,7 @@
         '<p>' + E(e.resumo) + '</p></div>';
     document.getElementById('ep-side').innerHTML = eps.slice(1, 4).map(function (e) {
       return '<div class="side-card">' +
-        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '" loading="lazy"><span class="badge">' + PRISMA.epLabel(e) + '</span></div></a>' +
+        '<a class="ep-lift" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '" loading="lazy"><span class="badge">' + PRISMA.epLabel(e) + '</span></div></a>' +
         '<div><span class="kicker">' + E(e.tema) + '</span>' +
         '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><h4 class="h-sm" style="margin-top:4px">' + E(e.titulo) + '</h4></a>' +
         PRISMA.listen(e, true) + '</div></div>';

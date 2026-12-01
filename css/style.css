@@ -71,15 +71,15 @@ a:hover .thumb img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;background:#000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 8px;border-radius:4px}
 
 /* ---------- Botões YouTube / Spotify / Apple ---------- */
-.listen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.listen-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:var(--text);transition:.2s}
-.listen-btn svg{width:20px;height:20px;flex:none}
+.listen{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.listen-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;background:#fff;color:var(--text);transition:.2s}
+.listen-btn svg{width:17px;height:17px;flex:none}
 .listen-btn:hover{border-color:var(--violet);transform:translateY(-1px)}
 .dark .listen-btn{background:rgba(255,255,255,.06);border-color:var(--ink-line);color:#fff}
 .dark .listen-btn:hover{border-color:#B3A2FF}
 .listen.compact{margin-top:8px;gap:6px}
-.listen.compact .listen-btn{padding:6px}
-.listen.compact .listen-btn svg{width:18px;height:18px}
+.listen.compact .listen-btn{padding:5px}
+.listen.compact .listen-btn svg{width:15px;height:15px}
 
 /* ---------- Bloco escuro: episódios ---------- */
 .dark{background:var(--ink);color:#fff}
@@ -113,8 +113,13 @@ a:hover .thumb img{transform:scale(1.04)}
 /* ---------- Cards em grade ---------- */
 .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+/* capas de episódio: sobem ao passar o mouse (sem zoom na imagem) */
+.ep-lift .thumb{transition:transform .25s ease,box-shadow .25s ease}
+.ep-lift:hover .thumb{transform:translateY(-6px);box-shadow:0 14px 28px rgba(20,10,60,.28)}
+.ep-lift:hover .thumb img{transform:none}
+
 /* página Episódios: mais espaço e uma linha separando cada fileira */
-.ep-grid{gap:0}
+.ep-grid{gap:0;max-width:1020px;margin:0 auto}
 .ep-grid .card{padding:34px 13px 38px;border-bottom:1px solid #D6D1E0}
 .card .kicker{margin-top:12px}
 .card .h-sm,.card .h-md{margin-top:6px}

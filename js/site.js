@@ -62,7 +62,7 @@ var PRISMA = (function () {
   }
   function clipping() { return load('clipping').then(function (l) { return l.sort(byDateDesc); }); }
 
-  var PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
+  var PLAY = ''; // botão de play removido: a capa sobe ao passar o mouse
   function epLabel(e) { return Number(e.numero) === 0 ? 'Trailer' : 'Episódio #' + esc(e.numero); }
   // clicar na imagem do episódio leva ao YouTube (se não houver, ao Spotify)
   function epLink(e) { return esc(e.youtube || e.spotify || e.apple || YOUTUBE); }
@@ -137,7 +137,7 @@ var PRISMA = (function () {
   /* ---------- peças reutilizáveis ---------- */
   function epCard(e) {
     return '<article class="card">' +
-      '<a href="' + epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
+      '<a class="ep-lift" href="' + epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
         '<div class="thumb r169"><img src="' + esc(img(e.imagem)) + '" alt="' + esc(e.titulo) + '" loading="lazy"><span class="badge">' + epLabel(e) + '</span>' + PLAY + '</div>' +
       '</a>' +
       listen(e) +
