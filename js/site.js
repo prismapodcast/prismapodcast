@@ -23,6 +23,7 @@ var PRISMA = (function () {
   var MENU = [
     ['index.html', 'Início', 'inicio'],
     ['episodios.html', 'Episódios', 'episodios'],
+    ['insights.html', 'Nossos Insights', 'insights'],
     ['revista.html', 'Revista PRISMA', 'revista'],
     ['clipping.html', 'Clipping', 'clipping'],
     ['estrutura.html', 'Nossa Estrutura', 'estrutura'],
@@ -161,7 +162,7 @@ var PRISMA = (function () {
         '<div class="foot">' +
         '<div><img src="img/prisma-logo.png" alt="PRISMA Podcast"><p>Conteúdo, negócios e comunicação. Com Camila Bohm e Samira Said.</p></div>' +
         '<div><h4>Navegar</h4><ul>' +
-          '<li><a href="episodios.html">Episódios</a></li><li><a href="revista.html">Revista PRISMA</a></li>' +
+          '<li><a href="episodios.html">Episódios</a></li><li><a href="insights.html">Nossos Insights</a></li><li><a href="revista.html">Revista PRISMA</a></li>' +
           '<li><a href="clipping.html">Clipping</a></li><li><a href="estrutura.html">Nossa Estrutura</a></li><li><a href="apresentadoras.html">Apresentadoras</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
         '<div><h4>Contato</h4><ul><li><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li>prismapodcast.com.br</li></ul></div>' +
       '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' PRISMA Podcast. Todos os direitos reservados.</span>' +

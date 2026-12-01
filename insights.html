@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nossos Insights — PRISMA Podcast</title>
+<meta name="description" content="Cortes rápidos das conversas do PRISMA Podcast: ideias, aprendizados e histórias em menos de um minuto.">
+<meta property="og:title" content="Nossos Insights — PRISMA Podcast">
+<meta property="og:description" content="Uma ideia em menos de um minuto. Os cortes das conversas do PRISMA.">
+<meta property="og:image" content="https://prismapodcast.com.br/img/apresentadoras/duo-lounge.jpg">
+<link rel="icon" href="img/prisma-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="ins-hero">
+    <div class="wrap ins-hero-box">
+      <div>
+        <span class="kicker">Nossos Insights</span>
+        <h1 class="ap-h1">Uma ideia em menos de um minuto.<em>O melhor de cada conversa.</em></h1>
+      </div>
+      <p class="ins-lead">Cortes rápidos dos episódios do PRISMA: aprendizados, viradas de chave e histórias que cabem num intervalo, direto do nosso canal no YouTube.</p>
+    </div>
+  </section>
+
+  <section class="ins-sec">
+    <div class="wrap">
+      <div class="ins-grid" id="shorts" aria-live="polite">
+        <p class="ins-load">Carregando os insights…</p>
+      </div>
+      <div class="platforms" style="margin-top:34px;justify-content:center">
+        <a class="btn btn-prism" href="https://www.youtube.com/@prisma_podcast/shorts" target="_blank" rel="noopener">Ver todos no YouTube</a>
+        <a class="btn btn-line" href="episodios.html">Assistir aos episódios completos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+<script>
+  PRISMA.mount('insights');
+  var E = PRISMA.esc;
+  // tira as hashtags do título do YouTube
+  function limpa(t) { return String(t || '').replace(/#[^\s#]+/g, '').replace(/\s{2,}/g, ' ').trim() || 'Insight PRISMA'; }
+
+  fetch('/api/shorts', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    var itens = (j && j.itens) || [];
+    var el = document.getElementById('shorts');
+    if (!itens.length) {
+      el.innerHTML = '<p class="ins-load">Os insights estão no nosso canal: <a href="https://www.youtube.com/@prisma_podcast/shorts" target="_blank" rel="noopener">youtube.com/@prisma_podcast</a></p>';
+      return;
+    }
+    el.innerHTML = itens.map(function (v) {
+      return '<article class="ins-card">' +
+        '<button type="button" class="ins-play" data-id="' + E(v.id) + '" aria-label="Assistir: ' + E(limpa(v.titulo)) + '">' +
+          '<img src="https://i.ytimg.com/vi/' + E(v.id) + '/oar2.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + E(v.id) + '/hqdefault.jpg\'" alt="" loading="lazy">' +
+          '<span class="ins-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>' +
+        '</button>' +
+        '<h3 class="h-sm">' + E(limpa(v.titulo)) + '</h3>' +
+        '<span class="meta">' + PRISMA.fmtDate(v.data) + '</span></article>';
+    }).join('');
+    // ao clicar, o short toca ali mesmo
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest('.ins-play'); if (!b) return;
+      var id = b.getAttribute('data-id');
+      b.outerHTML = '<div class="ins-frame"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(id) +
+        '?autoplay=1&rel=0&playsinline=1" title="Short do PRISMA" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    });
+  }).catch(function () {
+    document.getElementById('shorts').innerHTML = '<p class="ins-load">Os insights estão no nosso canal: <a href="https://www.youtube.com/@prisma_podcast/shorts" target="_blank" rel="noopener">youtube.com/@prisma_podcast</a></p>';
+  });
+</script>
+</body>
+</html>

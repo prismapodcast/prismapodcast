@@ -740,3 +740,28 @@ main:has(> .ap-cta:last-child) ~ footer{margin-top:0}
 .ap-cta-foto figcaption{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--muted-dark);margin-top:12px}
 .ap-cta-btns{margin-top:26px}
 @media (max-width:900px){ .ap-cta-box{grid-template-columns:1fr;gap:34px} }
+
+/* =========== NOSSOS INSIGHTS (shorts do YouTube) =========== */
+.ins-hero{background:radial-gradient(60% 90% at 90% 10%,rgba(122,90,248,.3),transparent 70%),var(--ink);color:#fff;padding:64px 0 60px}
+.ins-hero .kicker{color:#B3A2FF}
+.ins-hero-box{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.ins-lead{font-size:17px;line-height:1.75;color:#C9C6D8}
+.ins-sec{padding:56px 0 70px}
+.ins-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:34px 22px}
+.ins-load{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.ins-load a{color:var(--violet-d);font-weight:700}
+.ins-play,.ins-frame{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--ink-3);border:0;padding:0;cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease}
+.ins-play img{width:100%;height:100%;object-fit:cover}
+.ins-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.ins-play:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(20,10,60,.3)}
+.ins-ic{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--violet-d);display:grid;place-items:center;z-index:1;opacity:0;transition:opacity .25s,transform .25s}
+.ins-ic svg{width:24px;height:24px;margin-left:3px}
+.ins-play:hover .ins-ic,.ins-play:focus-visible .ins-ic{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ins-frame{cursor:default}
+.ins-frame iframe{width:100%;height:100%;border:0}
+.ins-card .h-sm{margin-top:12px;font-size:15px;line-height:1.35}
+.ins-card .meta{display:block;margin-top:4px}
+@media (max-width:1100px){ .ins-grid{grid-template-columns:repeat(4,1fr)} }
+@media (max-width:900px){ .ins-hero-box{grid-template-columns:1fr;gap:18px} .ins-grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:640px){ .ins-grid{grid-template-columns:repeat(2,1fr);gap:26px 14px} .ins-ic{opacity:1} }
