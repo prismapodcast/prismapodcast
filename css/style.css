@@ -404,7 +404,7 @@ a.lift:hover .serif-title{text-decoration:underline;text-decoration-thickness:1p
 .page .contact-list a,.page .contact-list span{font-size:14px;font-weight:700;color:var(--text);word-break:break-word}
 .page .contact-list small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8A8AA0}
 .page .frame.fill{aspect-ratio:auto;flex:1 1 auto;min-height:60px;margin-top:16px}
-.page .opener .frame{flex:0 1 auto;min-height:90px}
+.page .opener .frame{aspect-ratio:auto;flex:1 1 230px;min-height:100px;max-height:260px}
 .page .note{font-family:var(--serif);font-style:italic;font-size:13px;color:#7A7A93;margin-top:auto;padding-top:12px}
 
 /* última página: anúncio */

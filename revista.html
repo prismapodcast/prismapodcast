@@ -91,6 +91,7 @@
         contatos: ed.contatos || [],
         titulo: ep.titulo || ed.titulo || ('Edição ' + ed.numero),
         imagem: ep.imagem || ed.imagem,
+        foto: ed.imagem || '',   // foto cadastrada na edição (usada mesmo sem matéria)
         resumo: ep.resumo || ed.resumo || ''
       });
     });
@@ -247,7 +248,7 @@
       // ainda sem matéria cadastrada: página sobre o episódio
       sumario.push({ t: ep.titulo, s: 'O episódio', i: pages.length });
       pages.push({ folio: true, html: '<div class="opener" style="display:flex;flex-direction:column;height:100%">' +
-        PRISMA.frame(ep.imagem, ep.titulo) +
+        PRISMA.frame(ep.foto || ep.imagem, ep.titulo) +
         '<span class="kicker-gold" style="margin-top:12px">' + E(ep.tema || 'Episódio') + '</span>' +
         '<h3>' + E(ep.titulo) + '</h3>' +
         '<p class="lede" style="-webkit-line-clamp:8">' + E(ep.resumo) + '</p>' +
