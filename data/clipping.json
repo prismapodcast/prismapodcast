@@ -1,13 +1,13 @@
 {
   "itens": [
     {
-      "titulo": "EXEMPLO: troque este item pela primeira matéria que citou o PRISMA",
-      "veiculo": "Nome do veículo",
+      "titulo": "PRISMA podcast abre caminho para Empresas, Marcas e Profissionais ampliarem sua presença no mercado digital",
+      "veiculo": "Jornal ABC Repórter",
       "sobre": "PRISMA Podcast",
-      "data": "2026-11-20",
-      "link": "https://prismapodcast.com.br",
-      "imagem": "",
-      "resumo": "Aqui vai um resumo curto da matéria. Apague este exemplo no painel quando cadastrar o primeiro clipping de verdade."
+      "data": "2026-10-08",
+      "link": "https://abcreporter.com.br/2026/10/08/prisma-podcast-abre-caminho-para-empresas-marcas-e-profissionais-ampliarem-sua-presenca-no-mercado-digital/",
+      "imagem": "/img/uploads/captura-de-tela-2026-12-01-122011.png",
+      "resumo": "Projeto apresentado pelas jornalistas Samira Said e Camila Bohm transforma conhecimento, histórias, produtos e serviços em conteúdo e cria uma porta de entrada para empresas e profissionais que ainda não encontraram seu espaço no ambiente digital"
     }
   ]
 }
