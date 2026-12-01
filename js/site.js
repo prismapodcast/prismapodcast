@@ -11,6 +11,15 @@ var PRISMA = (function () {
   var LINKEDIN = 'https://www.linkedin.com/company/prismapodcast';
   var EMAIL = 'contato@prismapodcast.com.br';
 
+  // redes do PRISMA: link, nome, ícone (branco sobre a cor da marca) e classe da cor
+  var SOC = [
+    [YOUTUBE, 'YouTube', '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>', 'b-yt'],
+    [SPOTIFY, 'Spotify', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5.6 8.9c4-1.2 8.6-.8 12.3 1.3M6.4 12.6c3.2-.9 6.8-.6 9.8 1.1M7.2 16.1c2.5-.7 5.1-.5 7.3.8"/></svg>', 'b-sp'],
+    [APPLE, 'Apple Podcasts', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.4 16a7 7 0 1 1 9.2 0M9.4 13.6a3.8 3.8 0 1 1 5.2 0"/><circle cx="12" cy="10.4" r="1.6" fill="currentColor" stroke="none"/><path d="M12 14v6.2" stroke-width="2.6"/></svg>', 'b-ap'],
+    [INSTAGRAM, 'Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor" stroke="none"/></svg>', 'b-ig'],
+    [LINKEDIN, 'LinkedIn', '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.4 9h3.1v10H5.4zM7 4.3a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.6 9h3v1.4c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.8V19h-3.1v-4.9c0-1.2 0-2.7-1.6-2.7-1.7 0-1.9 1.3-1.9 2.6v5h-3.2z"/></svg>', 'b-li']
+  ];
+
   var MENU = [
     ['index.html', 'Início', 'inicio'],
     ['episodios.html', 'Episódios', 'episodios'],
@@ -124,16 +133,8 @@ var PRISMA = (function () {
     var nav = MENU.map(function (m) {
       return '<li><a href="' + m[0] + '"' + (m[2] === active ? ' class="on"' : '') + '>' + m[1] + '</a></li>';
     }).join('');
-    // ícones das redes (traço único, ficam elegantes em qualquer cor)
-    var SOC = [
-      [YOUTUBE, 'YouTube', '<svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12c0 1.6.1 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.3-1.6.4-3.2.4-4.8s-.1-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'],
-      [SPOTIFY, 'Spotify', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M7.2 9.6c3.2-1 6.9-.7 9.8 1M7.8 12.7c2.6-.8 5.5-.5 7.9.9M8.4 15.6c2.1-.6 4.1-.4 5.9.6"/></svg>'],
-      [APPLE, 'Apple Podcasts', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7.4 16a7 7 0 1 1 9.2 0M9.4 13.6a3.8 3.8 0 1 1 5.2 0"/><circle cx="12" cy="10.4" r="1.6" fill="currentColor" stroke="none"/><path d="M12 14v6.2" stroke-width="2.6"/></svg>'],
-      [INSTAGRAM, 'Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>'],
-      [LINKEDIN, 'LinkedIn', '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5.4 9h3.1v10H5.4zM7 4.3a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.6 9h3v1.4c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.8V19h-3.1v-4.9c0-1.2 0-2.7-1.6-2.7-1.7 0-1.9 1.3-1.9 2.6v5h-3.2z"/></svg>']
-    ];
     var redes = SOC.map(function (r) {
-      return '<a class="soc-ic" href="' + r[0] + '" target="_blank" rel="noopener" aria-label="' + r[1] + '" title="' + r[1] + '">' + r[2] + '</a>';
+      return '<a class="soc-ic ' + r[3] + '" href="' + r[0] + '" target="_blank" rel="noopener" aria-label="' + r[1] + '" title="' + r[1] + '">' + r[2] + '</a>';
     }).join('');
     return '' +
       '<div class="topbar"><div class="wrap">' +
@@ -152,17 +153,16 @@ var PRISMA = (function () {
   }
   function footer() {
     return '' +
-      '<footer><div class="wrap"><div class="foot">' +
+      '<footer><div class="wrap">' +
+        '<div class="foot-redes"><div><span class="fr-k">Ouça e siga o PRISMA</span><h3>Estamos em todas as plataformas digitais</h3></div>' +
+          '<div class="fr-list">' + SOC.map(function (r) {
+            return '<a class="fr-btn" href="' + r[0] + '" target="_blank" rel="noopener"><span class="soc-ic ' + r[3] + '">' + r[2] + '</span>' + r[1] + '</a>';
+          }).join('') + '</div></div>' +
+        '<div class="foot">' +
         '<div><img src="img/prisma-logo.png" alt="PRISMA Podcast"><p>Conteúdo, negócios e comunicação. Com Camila Bohm e Samira Said.</p></div>' +
         '<div><h4>Navegar</h4><ul>' +
           '<li><a href="episodios.html">Episódios</a></li><li><a href="revista.html">Revista PRISMA</a></li>' +
           '<li><a href="clipping.html">Clipping</a></li><li><a href="estrutura.html">Nossa Estrutura</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
-        '<div><h4>Ouvir e seguir</h4><ul>' +
-          '<li><a href="' + YOUTUBE + '" target="_blank" rel="noopener">YouTube</a></li>' +
-          '<li><a href="' + SPOTIFY + '" target="_blank" rel="noopener">Spotify</a></li>' +
-          '<li><a href="' + APPLE + '" target="_blank" rel="noopener">Apple Podcasts</a></li>' +
-          '<li><a href="' + INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a></li>' +
-          '<li><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>' +
         '<div><h4>Contato</h4><ul><li><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li>prismapodcast.com.br</li></ul></div>' +
       '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' PRISMA Podcast. Todos os direitos reservados.</span>' +
         '<span>Todos os ângulos. Todas as vozes.</span></div></div></footer><div class="spectrum"></div>';

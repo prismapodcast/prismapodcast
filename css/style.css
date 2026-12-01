@@ -656,3 +656,33 @@ body.estr{background:var(--ink);color:#fff}
 .rv-thumb img{width:auto;height:100%;object-fit:contain;border-radius:3px;box-shadow:0 10px 24px rgba(20,10,60,.22),0 2px 6px rgba(20,10,60,.12)}
 .rv-thumb img.rv-card{width:100%;height:100%;object-fit:cover;box-shadow:none}
 .rv-lift:hover .thumb{box-shadow:0 14px 28px rgba(20,10,60,.14)}
+
+/* REDES nas cores originais das marcas (cabeçalho e rodapé) */
+.soc-ic.b-yt,.soc-ic.b-sp,.soc-ic.b-ap,.soc-ic.b-ig,.soc-ic.b-li{color:#fff;border:0}
+.soc-ic.b-yt{background:#FF0000}
+.soc-ic.b-sp{background:#1ED760;color:#000}
+.soc-ic.b-ap{background:linear-gradient(180deg,#F452FF,#832BC1)}
+.soc-ic.b-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}
+.soc-ic.b-li{background:#0A66C2}
+.soc-ic.b-yt svg{width:19px;height:19px}
+.soc-ic:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.45);filter:brightness(1.08)}
+.soc-ic.b-sp:hover{color:#000}
+.topbar .soc-ic{width:24px;height:24px}
+.topbar .soc-ic svg{width:13px;height:13px}
+.topbar .soc-ic:hover{transform:none}
+.topbar .soc-ic.b-sp{background:#1ED760;color:#000}
+.topbar .soc-ic.b-yt{background:#FF0000}.topbar .soc-ic.b-ap{background:linear-gradient(180deg,#F452FF,#832BC1)}
+.topbar .soc-ic.b-ig{background:radial-gradient(circle at 30% 107%,#FDF497 0%,#FDF497 5%,#FD5949 45%,#D6249F 60%,#285AEB 90%)}.topbar .soc-ic.b-li{background:#0A66C2}
+/* faixa das plataformas no rodapé */
+.foot{grid-template-columns:1.4fr 1fr 1fr}
+.foot-redes{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:6px 0 34px;margin-bottom:36px;border-bottom:1px solid var(--ink-line)}
+.fr-k{display:block;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#B3A2FF}
+.foot-redes h3{color:#fff;font-size:24px;line-height:1.2;margin-top:6px}
+.fr-list{display:flex;flex-wrap:wrap;gap:10px}
+.fr-btn{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:#15151C;border:1px solid rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14px;transition:transform .2s,border-color .2s}
+.fr-btn .soc-ic{width:34px;height:34px}
+.fr-btn .soc-ic svg{width:16px;height:16px}
+.fr-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);color:#fff}
+.fr-btn:hover .soc-ic{transform:none;box-shadow:none}
+@media (max-width:900px){ .foot{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .foot{grid-template-columns:1fr} .foot-redes h3{font-size:20px} .fr-btn{font-size:13px} }
