@@ -99,5 +99,6 @@ collections:
               - { name: duracao, label: "Duração (ex.: 58 min)", widget: string, required: false }
               - { name: resumo, label: Resumo, widget: text }
               - { name: imagem, label: "Capa (16:9)", widget: image }
-              - { name: spotify, label: "Link no Spotify", widget: string }
-              - { name: youtube, label: "Link no YouTube (opcional)", widget: string, required: false }
+              - { name: youtube, label: "Link no YouTube (clicar na capa leva para cá)", widget: string, required: false }
+              - { name: spotify, label: "Link no Spotify", widget: string, required: false }
+              - { name: apple, label: "Link no Apple Podcasts", widget: string, required: false }

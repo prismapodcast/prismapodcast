@@ -31,8 +31,9 @@
         <div class="feature-side">
           <div id="ep-side" style="display:grid;gap:16px"></div>
           <div class="platforms">
-            <a class="btn btn-prism" href="https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju" target="_blank" rel="noopener">Ouvir no Spotify</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/prisma_podcast_" target="_blank" rel="noopener">Cortes no Instagram</a>
+            <a class="btn btn-prism" href="https://www.youtube.com/@prisma_podcast" target="_blank" rel="noopener">Inscreva-se no YouTube</a>
+            <a class="btn btn-ghost" href="https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn btn-ghost" href="https://podcasts.apple.com/br/podcast/prisma-podcast/id6813666456" target="_blank" rel="noopener">Apple Podcasts</a>
           </div>
         </div>
       </div>
@@ -143,18 +144,21 @@
   PRISMA.episodios().then(function (eps) {
     if (!eps.length) return;
     var e = eps[0];
+    // imagem e título levam ao YouTube; abaixo, botões YouTube / Spotify / Apple
     document.getElementById('ep-lead').innerHTML =
-      '<a class="feature-lead" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
-        '<div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="">' + PRISMA.PLAY + '</div>' +
+      '<div class="feature-lead">' +
+        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
+          '<div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '">' + PRISMA.PLAY + '</div></a>' +
+        PRISMA.listen(e) +
         '<span class="kicker" style="margin-top:16px">' + PRISMA.epLabel(e) + ' · ' + E(e.tema) + (e.duracao ? ' · ' + E(e.duracao) : '') + '</span>' +
-        '<h3 class="h-lg">' + E(e.titulo) + '</h3>' +
-        '<p>' + E(e.resumo) + '</p></a>';
+        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><h3 class="h-lg">' + E(e.titulo) + '</h3></a>' +
+        '<p>' + E(e.resumo) + '</p></div>';
     document.getElementById('ep-side').innerHTML = eps.slice(1, 4).map(function (e) {
-      return '<a class="side-card" href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener">' +
-        '<div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="" loading="lazy"><span class="badge">' + PRISMA.epLabel(e) + '</span></div>' +
+      return '<div class="side-card">' +
+        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><div class="thumb r169"><img src="' + E(PRISMA.img(e.imagem)) + '" alt="' + E(e.titulo) + '" loading="lazy"><span class="badge">' + PRISMA.epLabel(e) + '</span></div></a>' +
         '<div><span class="kicker">' + E(e.tema) + '</span>' +
-        '<h4 class="h-sm" style="margin-top:4px">' + E(e.titulo) + '</h4>' +
-        (e.convidado ? '<div class="meta">Com ' + E(e.convidado) + '</div>' : '') + '</div></a>';
+        '<a href="' + PRISMA.epLink(e) + '" target="_blank" rel="noopener"><h4 class="h-sm" style="margin-top:4px">' + E(e.titulo) + '</h4></a>' +
+        PRISMA.listen(e, true) + '</div></div>';
     }).join('');
   });
 

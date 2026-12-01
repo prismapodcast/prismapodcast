@@ -70,6 +70,17 @@ a:hover .thumb img{transform:scale(1.04)}
 .play svg{width:18px;height:18px;margin-left:3px;fill:#fff}
 .badge{position:absolute;top:10px;left:10px;background:#000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 8px;border-radius:4px}
 
+/* ---------- Botões YouTube / Spotify / Apple ---------- */
+.listen{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.listen-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;background:#fff;color:var(--text);transition:.2s}
+.listen-btn svg{width:20px;height:20px;flex:none}
+.listen-btn:hover{border-color:var(--violet);transform:translateY(-1px)}
+.dark .listen-btn{background:rgba(255,255,255,.06);border-color:var(--ink-line);color:#fff}
+.dark .listen-btn:hover{border-color:#B3A2FF}
+.listen.compact{margin-top:8px;gap:6px}
+.listen.compact .listen-btn{padding:6px}
+.listen.compact .listen-btn svg{width:18px;height:18px}
+
 /* ---------- Bloco escuro: episódios ---------- */
 .dark{background:var(--ink);color:#fff}
 .feature{padding:28px 0 36px}

@@ -5,6 +5,8 @@
    ========================================================= */
 var PRISMA = (function () {
   var SPOTIFY = 'https://open.spotify.com/show/0L7itoVYbGMEzCzBXmM1ju';
+  var YOUTUBE = 'https://www.youtube.com/@prisma_podcast';
+  var APPLE = 'https://podcasts.apple.com/br/podcast/prisma-podcast/id6813666456';
   var INSTAGRAM = 'https://www.instagram.com/prisma_podcast_';
   var LINKEDIN = 'https://www.linkedin.com/company/prismapodcast';
   var EMAIL = 'contato@prismapodcast.com.br';
@@ -62,7 +64,24 @@ var PRISMA = (function () {
 
   var PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>';
   function epLabel(e) { return Number(e.numero) === 0 ? 'Trailer' : 'Episódio #' + esc(e.numero); }
-  function epLink(e) { return esc(e.youtube || e.spotify || SPOTIFY); }
+  // clicar na imagem do episódio leva ao YouTube (se não houver, ao Spotify)
+  function epLink(e) { return esc(e.youtube || e.spotify || e.apple || YOUTUBE); }
+
+  var ICONS = {
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6V8.4l6.3 3.6z"/></svg>',
+    spotify: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path fill="#000" d="M17.5 17.3a.75.75 0 0 1-1 .25c-2.8-1.7-6.4-2.1-10.6-1.2a.75.75 0 1 1-.3-1.5c4.6-1 8.5-.6 11.7 1.4.35.2.46.67.2 1.05zm1.5-3.3a.94.94 0 0 1-1.3.3c-3.2-2-8.1-2.6-11.9-1.4a.94.94 0 1 1-.55-1.8c4.3-1.3 9.7-.7 13.4 1.6.44.27.58.85.35 1.3zm.1-3.4C15.3 8.3 8.9 8.1 5.2 9.2a1.1 1.1 0 1 1-.65-2.15c4.3-1.3 11.3-1.05 15.8 1.6a1.1 1.1 0 0 1-1.15 1.95z"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#9933CC"/><path fill="#fff" d="M12 3.5a8.5 8.5 0 0 0-3.3 16.3.6.6 0 0 0 .45-1.1 7.3 7.3 0 1 1 5.7 0 .6.6 0 0 0 .45 1.1A8.5 8.5 0 0 0 12 3.5zm0 3a5.5 5.5 0 0 0-2.7 10.3.6.6 0 0 0 .6-1 4.3 4.3 0 1 1 4.2 0 .6.6 0 0 0 .6 1A5.5 5.5 0 0 0 12 6.5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 5c-1 0-1.5.55-1.45 1.45l.4 3.6c.08.75.5 1.05 1.05 1.05s.97-.3 1.05-1.05l.4-3.6c.05-.9-.45-1.45-1.45-1.45z"/></svg>'
+  };
+  // botões YouTube / Spotify / Apple Podcasts abaixo de cada episódio
+  function listen(e, compact) {
+    var out = [['youtube', 'YouTube', e.youtube], ['spotify', 'Spotify', e.spotify], ['apple', 'Apple Podcasts', e.apple]]
+      .filter(function (p) { return p[2]; })
+      .map(function (p) {
+        return '<a class="listen-btn" href="' + esc(p[2]) + '" target="_blank" rel="noopener" title="Ouvir no ' + p[1] + '" aria-label="' + p[1] + '">' +
+          ICONS[p[0]] + (compact ? '' : '<span>' + p[1] + '</span>') + '</a>';
+      }).join('');
+    return out ? '<div class="listen' + (compact ? ' compact' : '') + '">' + out + '</div>' : '';
+  }
   function postLink(p) { return 'materia.html?p=' + encodeURIComponent(p.slug); }
 
   /* ---------- cabeçalho e rodapé ---------- */
@@ -75,6 +94,7 @@ var PRISMA = (function () {
         '<span id="hoje">PRISMA Podcast</span>' +
         '<span class="slogan">Todos os ângulos. Todas as vozes.</span>' +
         '<nav class="social" aria-label="Redes sociais">' +
+          '<a href="' + YOUTUBE + '" target="_blank" rel="noopener">YouTube</a>' +
           '<a href="' + SPOTIFY + '" target="_blank" rel="noopener">Spotify</a>' +
           '<a href="' + INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a>' +
           '<a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a>' +
@@ -97,7 +117,9 @@ var PRISMA = (function () {
           '<li><a href="episodios.html">Episódios</a></li><li><a href="revista.html">Revista PRISMA</a></li>' +
           '<li><a href="clipping.html">Clipping</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
         '<div><h4>Ouvir e seguir</h4><ul>' +
+          '<li><a href="' + YOUTUBE + '" target="_blank" rel="noopener">YouTube</a></li>' +
           '<li><a href="' + SPOTIFY + '" target="_blank" rel="noopener">Spotify</a></li>' +
+          '<li><a href="' + APPLE + '" target="_blank" rel="noopener">Apple Podcasts</a></li>' +
           '<li><a href="' + INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a></li>' +
           '<li><a href="' + LINKEDIN + '" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>' +
         '<div><h4>Contato</h4><ul><li><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li>prismapodcast.com.br</li></ul></div>' +
@@ -113,12 +135,15 @@ var PRISMA = (function () {
   }
 
   /* ---------- peças reutilizáveis ---------- */
-  function epCard(e, dark) {
-    return '<a class="card" href="' + epLink(e) + '" target="_blank" rel="noopener">' +
-      '<div class="thumb r169"><img src="' + esc(img(e.imagem)) + '" alt="" loading="lazy"><span class="badge">' + epLabel(e) + '</span>' + PLAY + '</div>' +
+  function epCard(e) {
+    return '<article class="card">' +
+      '<a href="' + epLink(e) + '" target="_blank" rel="noopener" style="display:block">' +
+        '<div class="thumb r169"><img src="' + esc(img(e.imagem)) + '" alt="' + esc(e.titulo) + '" loading="lazy"><span class="badge">' + epLabel(e) + '</span>' + PLAY + '</div>' +
+      '</a>' +
+      listen(e) +
       '<span class="kicker">' + esc(e.tema || 'Episódio') + (e.duracao ? ' · ' + esc(e.duracao) : '') + '</span>' +
-      '<h3 class="h-sm">' + esc(e.titulo) + '</h3>' +
-      (e.convidado ? '<p>Com ' + esc(e.convidado) + '</p>' : '') + '</a>';
+      '<a href="' + epLink(e) + '" target="_blank" rel="noopener"><h3 class="h-sm">' + esc(e.titulo) + '</h3></a>' +
+      (e.convidado ? '<p>Com ' + esc(e.convidado) + '</p>' : '') + '</article>';
   }
   function postCard(p) {
     return '<a class="card" href="' + postLink(p) + '">' +
@@ -140,7 +165,7 @@ var PRISMA = (function () {
   }
 
   return {
-    SPOTIFY: SPOTIFY, EMAIL: EMAIL, PLAY: PLAY,
+    SPOTIFY: SPOTIFY, YOUTUBE: YOUTUBE, APPLE: APPLE, EMAIL: EMAIL, PLAY: PLAY, listen: listen,
     esc: esc, img: img, fmtDate: fmtDate, mount: mount,
     episodios: episodios, revista: revista, clipping: clipping,
     epCard: epCard, postCard: postCard, clipItem: clipItem,
