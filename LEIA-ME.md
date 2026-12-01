@@ -29,7 +29,7 @@ site sozinha em cerca de 1 minuto.
 
 ### 1. GitHub: guardar o site
 1. Crie uma conta em **github.com**.
-2. Clique em **New repository**, nome `prisma-site`, pode ser **Private**, e crie.
+2. Clique em **New repository**, nome `prismapodcast`, pode ser **Private**, e crie.
 3. Clique em **uploading an existing file** e arraste **todo o conteúdo** desta pasta
    (as pastas `admin`, `css`, `data`, `img`, `js` e os arquivos `.html`).
 4. Clique em **Commit changes**.
@@ -39,11 +39,11 @@ No GitHub, abra `admin/config.yml`, clique no lápis e troque:
 ```
 repo: SEU-USUARIO-GITHUB/prisma-site
 ```
-pelo seu usuário real (ex.: `camilabohm/prisma-site`). Salve (**Commit changes**).
+pelo seu usuário real (ex.: `prismapodcast/prismapodcast`). Salve (**Commit changes**).
 
 ### 3. Netlify: colocar no ar
 1. Crie uma conta em **netlify.com** entrando com o GitHub.
-2. **Add new site → Import an existing project → GitHub →** escolha `prisma-site`.
+2. **Add new site → Import an existing project → GitHub →** escolha `prismapodcast`.
 3. Deixe **Build command** vazio e **Publish directory** vazio. Clique em **Deploy**.
 4. Em poucos segundos o site está no ar num endereço tipo `nome.netlify.app`.
 
@@ -56,7 +56,7 @@ pelo seu usuário real (ex.: `camilabohm/prisma-site`). Salve (**Commit changes*
    GitHub**, cole os dois códigos.
 
 ### 5. Dar acesso à Samira
-A Samira cria uma conta no GitHub. No repositório `prisma-site`:
+A Samira cria uma conta no GitHub. No repositório `prismapodcast`:
 **Settings → Collaborators → Add people** e adicione o usuário dela.
 
 ### 6. Domínio prismapodcast.com.br

@@ -2,10 +2,10 @@
 # Acesse em: https://SEU-SITE/admin
 #
 # Repositório do site no GitHub:
-# github.com/prismapodcast/prisma-site
+# github.com/prismapodcast/prismapodcast
 backend:
   name: github
-  repo: prismapodcast/prisma-site
+  repo: prismapodcast/prismapodcast
   branch: main
   commit_messages:
     update: "Atualiza {{collection}}"
