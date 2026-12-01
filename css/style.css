@@ -113,6 +113,9 @@ a:hover .thumb img{transform:scale(1.04)}
 /* ---------- Cards em grade ---------- */
 .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+/* página Episódios: mais espaço e uma linha separando cada fileira */
+.ep-grid{gap:0}
+.ep-grid .card{padding:34px 13px 38px;border-bottom:1px solid #D6D1E0}
 .card .kicker{margin-top:12px}
 .card .h-sm,.card .h-md{margin-top:6px}
 .card p{font-size:14px;color:var(--muted);margin-top:6px}
