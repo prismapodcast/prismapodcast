@@ -76,7 +76,7 @@ collections:
                 widget: select
                 options: ["PRISMA Podcast", "Samira Said", "Camila Bohm"]
               - { name: data, label: "Data de publicação", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
-              - { name: link, label: "Link da matéria", widget: string }
+              - { name: link, label: "Link da matéria (opcional)", widget: string, required: false }
               - { name: imagem, label: "Imagem (opcional: print ou logo do veículo)", widget: image, required: false }
               - { name: resumo, label: "Resumo curto (opcional)", widget: text, required: false }
 

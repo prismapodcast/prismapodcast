@@ -187,7 +187,7 @@
   PRISMA.clipping().then(function (itens) {
     var ol = document.getElementById('clip-list');
     ol.innerHTML = itens.length ? itens.slice(0, 4).map(function (c) {
-      return '<li><a href="' + E(c.link || 'clipping.html') + '" target="_blank" rel="noopener">' +
+      return '<li><a href="' + (c.link ? E(c.link) + '" target="_blank" rel="noopener' : 'clipping.html') + '">' +
         '<span class="src">' + E(c.veiculo) + '</span><span class="h-sm">' + E(c.titulo) + '</span></a></li>';
     }).join('') : '<li style="list-style:none;display:block">Em breve.</li>';
   });

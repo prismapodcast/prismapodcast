@@ -156,12 +156,14 @@ var PRISMA = (function () {
     var vis = c.imagem
       ? '<div class="thumb"><img src="' + esc(img(c.imagem)) + '" alt="" loading="lazy"></div>'
       : '<div class="logo-veiculo">' + esc(c.veiculo) + '</div>';
-    return '<a class="clip" href="' + esc(c.link || '#') + '" target="_blank" rel="noopener">' + vis +
+    // sem link: o item aparece normalmente, só não é clicável
+    var open = c.link ? '<a class="clip" href="' + esc(c.link) + '" target="_blank" rel="noopener">' : '<div class="clip">';
+    return open + vis +
       '<div><span class="kicker">' + esc(c.veiculo) + (c.sobre ? ' · sobre ' + esc(c.sobre) : '') + '</span>' +
       '<h3 class="h-md">' + esc(c.titulo) + '</h3>' +
       (c.resumo ? '<p>' + esc(c.resumo) + '</p>' : '') +
       '<div class="meta">' + fmtDate(c.data) + '</div></div>' +
-      '<span class="go">Ler no veículo ↗</span></a>';
+      (c.link ? '<span class="go">Ler no veículo ↗</span></a>' : '<span></span></div>');
   }
 
   return {
