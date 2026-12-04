@@ -817,14 +817,20 @@ main:has(> .ap-cta:last-child) ~ footer{margin-top:0}
 /* banner do canal na home (arte da capa do YouTube), de ponta a ponta */
 
 /* ===== Cabeçalho com a arte do canal do YouTube ===== */
-.masthead{background:#05050A url(../img/cabecalho-arte.jpg) center/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.08)}
+/* fundo: arte do canal; centro: logo, slogan, temas e ícones da capa do YouTube */
+.masthead{--cw:min(620px,calc(100vw - 640px));background:url(../img/cabecalho-centro.png) center 48%/var(--cw) auto no-repeat,#05050A url(../img/cabecalho-arte.jpg) center/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.08)}
 .masthead .wrap{height:190px}
-.masthead .logo{display:flex;flex-direction:column;align-items:center}
-.masthead .logo img{height:84px;mix-blend-mode:screen}
-.masthead .logo::after{content:"TODOS OS ÂNGULOS. TODAS AS VOZES.";margin-top:12px;font:800 12px/1 Archivo,sans-serif;letter-spacing:.34em;padding-left:.34em;color:#C9BDFF;white-space:nowrap}
+.masthead .logo{display:block;width:calc(var(--cw)*.45);height:60%}
+.masthead .logo img{opacity:0;width:100%;height:100%}
 .topbar .slogan{visibility:hidden}
+@media (max-width:1150px){
+  .masthead{--cw:calc(100vw - 480px)}
+  .masthead .right .btn-ghost{display:none}
+}
 @media (max-width:900px){
+  .masthead{background:#05050A url(../img/cabecalho-arte.jpg) center/cover no-repeat}
+  .masthead .logo{display:flex;flex-direction:column;align-items:center;justify-content:center;width:auto;height:auto}
+  .masthead .logo img{opacity:1;width:auto;height:44px;mix-blend-mode:screen}
+  .masthead .logo::after{content:"TODOS OS ÂNGULOS. TODAS AS VOZES.";margin-top:8px;font:800 8px/1 Archivo,sans-serif;letter-spacing:.22em;padding-left:.22em;color:#C9BDFF;white-space:nowrap}
   .masthead .wrap{height:112px}
-  .masthead .logo img{height:44px}
-  .masthead .logo::after{margin-top:8px;font-size:8px;letter-spacing:.22em;padding-left:.22em}
 }
