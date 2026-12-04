@@ -1,25 +1,20 @@
 {
   "itens": [
     {
-      "numero": 7,
-      "titulo": "Como comer melhor e adequar com o seu bolso e o seu tempo",
-      "data": "2026-12-03",
-      "categoria": "Saúde",
       "autora": "Redação PRISMA",
-      "capa": "/img/uploads/capa-revista-ed07.jpg",
-      "compartilhar": "/img/compartilhar/edicao-7.jpg",
-      "imagem": "",
-      "legenda": "Fernanda Yaryd, nutricionista",
-      "resumo": "A nutricionista Fernanda Yaryd desmistifica dietas restritivas e canetas emagrecedoras e mostra que comer bem cabe na rotina e no bolso.",
-      "corpo": "\nComer bem virou um dos maiores desafios contemporâneos. Entre a escassez de tempo, o orçamento apertado e a avalanche de promessas milagrosas nas redes sociais, manter um prato equilibrado parece quase inalcançável para a maioria das pessoas. \n\nEm episódio recente do **PRISMA Podcast**, apresentado por Samira Said e Camila Bohm, a nutricionista Fernanda Yaryd (da Clínica Cássia Sigueta) desmistificou o tema ao propor um olhar humano, realista e acessível sobre a alimentação.\n\n\n\n### O fenômeno dos medicamentos emagrecedores e o risco da desnutrição oculta\n\nA conversa destacou a crescente popularidade das canetas emagrecedoras e de terapias medicamentosas para perda de peso. Embora reconhecidas como ferramentas clínicas importantes no tratamento da obesidade, a especialista alertou que o remédio não substitui o aprendizado alimentar.\n\nUm dos erros mais comuns durante o uso dessas medicações é a redução drástica e desordenada do consumo calórico diário. A perda de apetite provocada pode levar à perda severa de massa muscular e a carências nutricionais expressivas. Além disso, sem reeducação de hábitos durante o processo, o retorno ao peso anterior após a suspensão da substância, o conhecido efeito sanfona, torna-se quase inevitável.\n\n\n\n### O fim da ilusão das dietas restritivas\n\nFernanda reforçou que restrições severas raramente sobrevivem ao teste do tempo. Cortar grupos inteiros de alimentos sem orientação costuma gerar frustração, compulsões e estresse financeiro.\n\nA sustentabilidade do estilo de vida deve ser a métrica principal. Uma nutrição eficaz não exige ingredientes caros, pós importados ou receitas complexas: a base composta por comida de verdade, como arroz, feijão, ovos, legumes da época e frutas locais, continua sendo o melhor caminho tanto para o corpo quanto para o bolso.\n\n\n\n### Planejamento: o melhor amigo do tempo e das finanças\n\nPara quem lida com dias longos e pouco tempo para cozinhar, a chave está na organização prévia:\n\n* **Cardápio semanal básico:**\n\n   planejar as refeições antes de ir às compras evita desperdícios e impede decisões impulsivas por ultraprocessados na hora da fome.\n* **Preparo em lotes:**\n\n   higienizar saladas, porcionar proteínas e congelar bases cozidas otimiza minutos preciosos nos dias úteis.\n* **Equilíbrio sem culpa:**\n\n   horários de refeições devem se adaptar à rotina individual, respeitando os sinais biológicos de fome e saciedade, sem rigidez prejudicial.\n\n\n\nFernanda Yaryd nos esclareceu sobre um mundo real e importante: cuidar da alimentação não é um projeto passageiro voltado apenas à estética, mas uma construção contínua de bem-estar, autonomia e longevidade.",
+      "corpo": "\nComer bem virou um dos maiores desafios contemporâneos. Entre a escassez de tempo, o orçamento apertado e a avalanche de promessas milagrosas nas redes sociais, manter um prato equilibrado parece quase inalcançável para a maioria das pessoas. \n\nEm episódio recente do **PRISMA Podcast**, apresentado por Samira Said e Camila Bohm, a nutricionista Fernanda Yaryd (da Clínica Cássia Sigueta) desmistificou o tema ao propor um olhar humano, realista e acessível sobre a alimentação.\n\n\n\n### O fenômeno dos medicamentos emagrecedores e o risco da desnutrição oculta\n\nA conversa destacou a crescente popularidade das canetas emagrecedoras e de terapias medicamentosas para perda de peso. Embora reconhecidas como ferramentas clínicas importantes no tratamento da obesidade, a especialista alertou que o remédio não substitui o aprendizado alimentar.\n\nUm dos erros mais comuns durante o uso dessas medicações é a redução drástica e desordenada do consumo calórico diário. A perda de apetite provocada pode levar à perda severa de massa muscular e a carências nutricionais expressivas. Além disso, sem reeducação de hábitos durante o processo, o retorno ao peso anterior após a suspensão da substância, o conhecido efeito sanfona, torna-se quase inevitável.\n\n\n\n### O fim da ilusão das dietas restritivas\n\nFernanda reforçou que restrições severas raramente sobrevivem ao teste do tempo. Cortar grupos inteiros de alimentos sem orientação costuma gerar frustração, compulsões e estresse financeiro.\n\nA sustentabilidade do estilo de vida deve ser a métrica principal. Uma nutrição eficaz não exige ingredientes caros, pós importados ou receitas complexas: a base composta por comida de verdade, como arroz, feijão, ovos, legumes da época e frutas locais, continua sendo o melhor caminho tanto para o corpo quanto para o bolso.\n\n\n\n### Planejamento: o melhor amigo do tempo e das finanças\n\nPara quem lida com dias longos e pouco tempo para cozinhar, a chave está na organização prévia:\n\n* **Cardápio semanal básico:**\n\n   planejar as refeições antes de ir às compras evita desperdícios e impede decisões impulsivas por ultraprocessados na hora da fome.\n* **Preparo em lotes:**\n\n   higienizar saladas, porcionar proteínas e congelar bases cozidas otimiza minutos preciosos nos dias úteis.\n* **Equilíbrio sem culpa:**\n\n   horários de refeições devem se adaptar à rotina individual, respeitando os sinais biológicos de fome e saciedade, sem rigidez prejudicial.\n\n\n\nFernanda Yayd nos esclareceu sobre um mundo real e importante: cuidar da alimentação não é um projeto passageiro voltado apenas à estética, mas uma construção contínua de bem-estar, autonomia e longevidade.",
       "contatos": [
         {
           "tipo": "Instagram",
           "valor": "@nutrifeyaryd",
           "rotulo": "Fernanda Yaryd (Instagram)"
+        },
+        {
+          "tipo": "Site",
+          "valor": "https://www.fernandayaryd.com/",
+          "rotulo": "Site Oficial Fernanda Yaryd"
         }
-      ],
-      "slug": ""
+      ]
     },
     {
       "compartilhar": "/img/uploads/capa-revista-ed06.jpg",
