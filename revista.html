@@ -97,6 +97,7 @@
       return Object.assign({}, ep, {
         numero: Number(ed.numero),
         revista_capa: ed.capa,
+        data_ed: ed.data || '',
         contatos: ed.contatos || [],
         titulo: ep.titulo || ed.titulo || ('Edição ' + ed.numero),
         imagem: ep.imagem || ed.imagem,
@@ -307,13 +308,7 @@
         '<p class="note">Fale direto com quem participou deste episódio.</p>' });
     }
 
-    // o miolo precisa ter número par de páginas: completa com uma foto de bastidores
-    if ((pages.length - 1) % 2 === 1) {
-      pages.push({ cls: 'page-photo', html: PRISMA.frame('img/apresentadoras-sofa.jpg', 'Samira Said e Camila Bohm') +
-        '<div class="cap">Bastidores · Todos os ângulos. Todas as vozes.</div>' });
-    }
-
-    // última página: anúncio
+    // penúltima página: anúncio
     sumario.push({ t: 'Sua história também merece um podcast', s: 'Faça parte', i: pages.length });
     pages.push({ cls: 'page-adv', hard: true, html:
       '<span class="adv-k">Faça parte do PRISMA</span>' +
@@ -328,6 +323,36 @@
         '<a class="alt" href="' + PRISMA.INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a>' +
         '<a class="alt" href="index.html#parcerias">Saiba mais</a>' +
       '</div><div class="adv-foot">prismapodcast.com.br</div>' });
+
+    // o miolo precisa ter número par de páginas: completa com uma foto de bastidores
+    if ((pages.length - 1) % 2 === 1) {
+      pages.push({ cls: 'page-photo', html: PRISMA.frame('img/apresentadoras-sofa.jpg', 'Samira Said e Camila Bohm') +
+        '<div class="cap">Bastidores · Todos os ângulos. Todas as vozes.</div>' });
+    }
+
+    // contracapa: expediente da Revista
+    var mes = ep.data_ed ? new Date(ep.data_ed + 'T12:00:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }) : '';
+    sumario.push({ t: 'Expediente', s: 'Contracapa', i: pages.length });
+    pages.push({ cls: 'page-back4', hard: true, html:
+      '<div class="cc-top"><span class="cc-k">Revista</span><b class="cc-logo">PRISMA</b>' +
+        '<em class="cc-slogan">Todos os ângulos. Todas as vozes.</em></div>' +
+      '<div class="cc-exp"><span class="cc-tit">Expediente</span>' +
+        '<p class="cc-ed">Edição ' + ed2(ATUAL) + (mes ? ' · ' + E(mes) : '') + ' · Publicação digital do PRISMA Podcast</p>' +
+        '<div class="cc-pessoas">' +
+          '<div><small>Jornalista responsável</small><b>Samira Said</b><span>MTB 46.194 · DRT 46.219</span></div>' +
+          '<div><small>Jornalista responsável</small><b>Camila Bohm</b><span>MTB 53.622</span></div>' +
+        '</div>' +
+        '<dl class="cc-dados">' +
+          '<div><dt>Direção, apresentação e edição</dt><dd>Samira Said e Camila Bohm</dd></div>' +
+          '<div><dt>Redação</dt><dd>Redação PRISMA</dd></div>' +
+          '<div><dt>Estúdio</dt><dd>São Caetano do Sul · SP</dd></div>' +
+          '<div><dt>Contato</dt><dd>' + E(PRISMA.EMAIL) + '</dd></div>' +
+        '</dl>' +
+        '<p class="cc-legal">As opiniões dos entrevistados são de sua responsabilidade e não refletem, necessariamente, a opinião da Revista PRISMA. ' +
+          'Todos os direitos reservados: a reprodução total ou parcial depende de autorização, exceto citações com crédito à fonte. ' +
+          '<a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de privacidade e termos de uso</a>.</p>' +
+      '</div>' +
+      '<div class="cc-base"><span class="cc-bar" aria-hidden="true"></span><span>prismapodcast.com.br</span></div>' });
 
     // sumário (página 2)
     pages[1] = { folio: true, html: '<div class="toc-title">Nesta edição</div><div class="toc-sub">Edição ' + ed2(ATUAL) + (ep.convidado ? ' · ' + E(ep.convidado.split(',')[0]) : '') + '</div>' +

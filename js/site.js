@@ -166,7 +166,7 @@ var PRISMA = (function () {
           '<li><a href="clipping.html">Clipping</a></li><li><a href="estrutura.html">Nossa Estrutura</a></li><li><a href="apresentadoras.html">Apresentadoras</a></li><li><a href="index.html#parcerias">Parcerias</a></li></ul></div>' +
         '<div><h4>Contato</h4><ul><li><a href="mailto:' + EMAIL + '">' + EMAIL + '</a></li><li>prismapodcast.com.br</li></ul></div>' +
       '</div><div class="foot-bottom"><span>© ' + new Date().getFullYear() + ' PRISMA Podcast. Todos os direitos reservados.</span>' +
-        '<span>Todos os ângulos. Todas as vozes.</span></div></div></footer><div class="spectrum"></div>';
+        '<span><a href="politica-de-privacidade.html">Política de privacidade e termos de uso</a> · Todos os ângulos. Todas as vozes.</span></div></div></footer><div class="spectrum"></div>';
   }
   function mount(active) {
     var h = document.getElementById('site-header'), f = document.getElementById('site-footer');
