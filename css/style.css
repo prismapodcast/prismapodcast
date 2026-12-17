@@ -834,3 +834,8 @@ main:has(> .ap-cta:last-child) ~ footer{margin-top:0}
   .masthead .logo::after{content:"TODOS OS ÂNGULOS. TODAS AS VOZES.";margin-top:8px;font:800 8px/1 Archivo,sans-serif;letter-spacing:.22em;padding-left:.22em;color:#C9BDFF;white-space:nowrap}
   .masthead .wrap{height:112px}
 }
+
+/* foto de abertura da home em retrato (Samira), sem cortar os pés */
+.hero-foto-retrato{aspect-ratio:436/585;max-width:440px;justify-self:end}
+.hero-foto-retrato img{object-position:50% 50%}
+@media (max-width:1000px){ .hero-foto-retrato{justify-self:start;max-width:400px} }
